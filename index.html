@@ -76,6 +76,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 @media(min-width:760px){.about-grid{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:36px;align-items:start}}
 .about-copy p{color:var(--ink);font-size:.98rem;line-height:1.85}
 .about-copy p + p{margin-top:12px}
+.about-copy p.about-lead{font-weight:700}
 .plaque{border-top:1px solid var(--line);padding-top:14px}
 .plaque h3{font-size:.95rem;margin-bottom:6px}
 .lang-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:6px 0;font-size:.9rem}
@@ -209,12 +210,11 @@ body.lb-open{overflow:hidden}
   <!-- ══ ABOUT ═════════════════════════════ -->
   <section id="about" class="section wrap">
     <div class="sec-head">
-      <h2 data-i18n="about_title">소개와 일하는 방식</h2>
+      <h2 data-i18n="about_title">소개</h2>
     </div>
     <div class="about-grid">
       <div class="about-copy">
-        <p data-i18n="about_p1"></p>
-        <p data-i18n="about_p2"></p>
+        <p class="about-lead" data-i18n="about_p1"></p>
       </div>
     </div>
   </section>
@@ -439,7 +439,6 @@ body.lb-open{overflow:hidden}
                   hero_roles: '게임 프로모션 · PR · 번역 · 현장 통역',
       about_title: '소개',
       about_p1: '인디 게임 프로모션과 번역을 합니다. 게임을 사람에게 소개하고, 개발자와 미디어를 잇는 일을 하고 있습니다.',
-      about_p2: '번역에서는 문맥에 맞는 영어를 고르고, 행사에서는 세 언어로 부스 운영과 통역을 해 왔습니다.',
       works_intro: '알고 싶으신 구체적인 실적 내용과 실제 작업물 일부도 함께 보내 드립니다.',
       lang_kr_name: '한국어', lang_kr_lv: '모국어',
       lang_jp_name: '일본어',
@@ -533,7 +532,6 @@ body.lb-open{overflow:hidden}
                   hero_roles: 'ゲームプロモーション · PR · 翻訳 · 現場通訳',
       about_title: '紹介',
       about_p1: 'インディーゲームのプロモーションと翻訳をしています。ゲームを人に紹介し、開発者とメディアをつなぐ仕事もしています。',
-      about_p2: '翻訳では文脈に合う訳語を選び、イベントでは3か国語でのブース運営と通訳を担当してきました。',
       works_intro: '詳しく知りたい実績の内容や、実際の制作物の一部も共有できます。',
       lang_kr_name: '韓国語', lang_kr_lv: 'ネイティブ',
       lang_jp_name: '日本語',
@@ -627,7 +625,6 @@ body.lb-open{overflow:hidden}
                   hero_roles: 'Game Promotion · PR · Translation · Interpretation',
       about_title: 'About',
       about_p1: 'I do indie game promotion and translation. I introduce games to people and connect developers with media.',
-      about_p2: 'In translation I choose the wording that fits the context, and at events I have run booths and interpreted in three languages.',
       works_intro: 'Actual project details and samples can be shared if you would like to see them.',
       lang_kr_name: 'Korean', lang_kr_lv: 'Native',
       lang_jp_name: 'Japanese',
