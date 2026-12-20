@@ -67,6 +67,9 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 .sec-head{margin-bottom:22px}
 .sec-head h2{font-size:1.3rem}
 .sec-intro{margin-top:8px;max-width:62ch;color:var(--ink-2);font-size:.95rem}
+.mail-line{margin-top:10px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:.88rem;color:var(--ink-3)}
+.mail-copy{border:1px solid var(--line);background:none;padding:4px 10px;font:inherit;font-size:.85rem;color:var(--ink);cursor:pointer;border-radius:3px}
+.mail-copy:hover{border-color:var(--ink-3)}
 
 .about-grid{display:grid;gap:24px}
 @media(min-width:760px){.about-grid{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:36px;align-items:start}}
@@ -219,6 +222,10 @@ body.lb-open{overflow:hidden}
     <div class="sec-head">
       <h2 data-i18n="works_title">실적과 크레딧</h2>
       <p class="sec-intro" data-i18n="works_intro"></p>
+      <p class="mail-line">
+        <span data-i18n="mail_hint">여기로 보내주시면 바로 답장하겠습니다.</span>
+        <button type="button" class="mail-copy" data-copy="hongjunpyo808@gmail.com" data-i18n="mail_copy">hongjunpyo808@gmail.com 복사</button>
+      </p>
     </div>
 
     <article class="work">
@@ -485,7 +492,9 @@ body.lb-open{overflow:hidden}
       lang_en_name: '영어', lang_en_lv: '비즈니스',
 
       works_title: '실적',
-      works_intro: '필요하신 경우 구체적인 실적 내용과 실제 작업물 일부도 공유해 드릴 수 있습니다.',
+      works_intro: '필요하신 경우 구체적인 실적 내용과 실제 작업물 일부도 공유해 드리겠습니다.',
+      mail_hint: '여기로 보내주시면 바로 답장하겠습니다.',
+      mail_copy: 'hongjunpyo808@gmail.com 복사',
       w1_kicker: '2026.01–07 · Steam · 한국 인디 비주얼 노벨',
       w1_title: '『심장에 해로워』',
       w1_sub: '心臓にやばい · Heartache You',
@@ -616,7 +625,9 @@ body.lb-open{overflow:hidden}
       lang_en_name: '英語', lang_en_lv: 'ビジネスレベル',
 
       works_title: '実績',
-      works_intro: '必要に応じて、実績の詳細や実際の制作物の一部も共有できます。',
+      works_intro: '必要に応じて、実績の詳細や実際の制作物の一部も共有します。',
+      mail_hint: 'こちらへご連絡いただければ、すぐに返信します。',
+      mail_copy: 'hongjunpyo808@gmail.com をコピー',
       w1_kicker: '2026.01–07 · Steam · 韓国インディービジュアルノベル',
       w1_title: '『心臓にやばい』',
       w1_sub: 'Heartache You · 심장에 해로워',
@@ -747,7 +758,9 @@ body.lb-open{overflow:hidden}
       lang_en_name: 'English', lang_en_lv: 'Business',
 
       works_title: 'Works',
-      works_intro: 'Project details and samples of actual work can be shared on request.',
+      works_intro: 'Project details and samples of actual work will be shared on request.',
+      mail_hint: 'Write here and I will reply right away.',
+      mail_copy: 'Copy hongjunpyo808@gmail.com',
       w1_kicker: 'Jan–Jul 2026 · Steam · Korean indie visual novel',
       w1_title: 'Heartache You',
       w1_sub: '心臓にやばい · 심장에 해로워',
@@ -990,6 +1003,20 @@ body.lb-open{overflow:hidden}
 
   applyLang(lang, false);
 })();
+  document.querySelectorAll('.mail-copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var v = btn.getAttribute('data-copy');
+      var done = function(){
+        var map = { ko: '복사됨', ja: 'コピーしました', en: 'Copied' };
+        var l = document.documentElement.lang || 'ko';
+        var t = btn.textContent;
+        btn.textContent = map[l] || map.ko;
+        setTimeout(function(){ btn.textContent = t; }, 1400);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(v).then(done, done); }
+      else { var i = document.createElement('textarea'); i.value = v; document.body.appendChild(i); i.select(); try { document.execCommand('copy'); } catch(e) {} document.body.removeChild(i); done(); }
+    });
+  });
 </script>
 </body>
 </html>
