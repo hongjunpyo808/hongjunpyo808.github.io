@@ -215,7 +215,6 @@ body.lb-open{overflow:hidden}
       <div class="about-copy">
         <p data-i18n="about_p1"></p>
         <p data-i18n="about_p2"></p>
-        <p data-i18n="about_p3"></p>
       </div>
     </div>
   </section>
@@ -224,8 +223,8 @@ body.lb-open{overflow:hidden}
   <section id="works" class="section wrap">
     <div class="sec-head">
       <h2 data-i18n="works_title">실적과 크레딧</h2>
+      <p class="sec-intro" data-i18n="works_intro"></p>
       <p class="mail-line">
-        <span data-i18n="mail_hint">여기로 보내주시면 바로 답장하겠습니다.</span>
         <button type="button" class="mail-copy" data-copy="hongjunpyo808@gmail.com" data-i18n="mail_copy">hongjunpyo808@gmail.com 복사</button>
       </p>
     </div>
@@ -336,6 +335,7 @@ body.lb-open{overflow:hidden}
       <h3><span>Beaver Rocks 2025</span><small data-i18n="g_br">서울 · DDP 아트홀 · 2025.12.05–07</small></h3>
       <div class="shots">
         <button class="shot" type="button" data-full="assets/g_br_entry.jpg" data-cap="cap_br_entry"><span class="ph"><img src="assets/thumbs/g_br_entry.jpg" alt="" loading="lazy"></span><span class="cap" data-i18n="cap_br_entry"></span></button>
+        <button class="shot" type="button" data-full="assets/g_br_duo.jpg" data-cap="cap_br_duo"><span class="ph"><img src="assets/thumbs/g_br_duo.jpg" alt="" loading="lazy"></span><span class="cap" data-i18n="cap_br_duo"></span></button>
         <button class="shot" type="button" data-full="assets/g_br_booth_wide.jpg" data-cap="cap_br_booth_wide"><span class="ph"><img src="assets/thumbs/g_br_booth_wide.jpg" alt="" loading="lazy"></span><span class="cap" data-i18n="cap_br_booth_wide"></span></button>
       </div>
     </div>
@@ -440,12 +440,11 @@ body.lb-open{overflow:hidden}
       about_title: '소개',
       about_p1: '인디 게임 프로모션과 번역을 합니다. 게임을 사람에게 소개하고, 개발자와 미디어를 잇는 일을 하고 있습니다.',
       about_p2: '번역에서는 문맥에 맞는 영어를 고르고, 행사에서는 세 언어로 부스 운영과 통역을 해 왔습니다.',
-      about_p3: '번역은 리모트로 하고, 현장 작업은 도쿄에서 하고 있습니다.',
+      works_intro: '알고 싶으신 구체적인 실적 내용과 실제 작업물 일부도 함께 보내 드립니다.',
       lang_kr_name: '한국어', lang_kr_lv: '모국어',
       lang_jp_name: '일본어',
       lang_en_name: '영어', lang_en_lv: '비즈니스',
       works_title: '실적',
-      mail_hint: '여기로 보내주시면 바로 답장하겠습니다.',
       mail_copy: 'hongjunpyo808@gmail.com 복사',
       w1_kicker: '2026.01–07 · Steam · 한국 인디 비주얼 노벨',
       w1_title: '『심장에 해로워』',
@@ -499,6 +498,7 @@ body.lb-open{overflow:hidden}
       cap_bsp_booth2: '캠페인 사인이 함께 있는 부스 전경',
       cap_bsp_pass: 'BitSummit 스폰서 패스와 HYPER REAL 재킷',
       cap_br_entry: 'DDP 아트홀 A1 입구의 Beaver Rocks 배너',
+      cap_br_duo: '통역으로 함께한 개발자와 부스에서',
       cap_br_booth_wide: '『SAEKO』 부스 전경',
       lb_close: '닫기', lb_prev: '이전 사진', lb_next: '다음 사진',
       skills_title: '할 수 있는 것',
@@ -534,12 +534,11 @@ body.lb-open{overflow:hidden}
       about_title: '紹介',
       about_p1: 'インディーゲームのプロモーションと翻訳をしています。ゲームを人に紹介し、開発者とメディアをつなぐ仕事もしています。',
       about_p2: '翻訳では文脈に合う訳語を選び、イベントでは3か国語でのブース運営と通訳を担当してきました。',
-      about_p3: '翻訳はリモートで、現場の仕事は東京でしています。',
+      works_intro: '詳しく知りたい実績の内容や、実際の制作物の一部も共有できます。',
       lang_kr_name: '韓国語', lang_kr_lv: 'ネイティブ',
       lang_jp_name: '日本語',
       lang_en_name: '英語', lang_en_lv: 'ビジネスレベル',
       works_title: '実績',
-      mail_hint: 'こちらへご連絡いただければ、すぐに返信します。',
       mail_copy: 'hongjunpyo808@gmail.com をコピー',
       w1_kicker: '2026.01–07 · Steam · 韓国インディービジュアルノベル',
       w1_title: '『心臓にやばい』',
@@ -593,6 +592,7 @@ body.lb-open{overflow:hidden}
       cap_bsp_booth2: 'キャンペーン看板のあるブース全景',
       cap_bsp_pass: 'BitSummitスポンサーパスとHYPER REALジャケット',
       cap_br_entry: 'DDPアートホールA1入口のBeaver Rocksバナー',
+      cap_br_duo: '通訳でご一緒した開発者とブースにて',
       cap_br_booth_wide: '『SAEKO』ブース全景',
       lb_close: '閉じる', lb_prev: '前の写真', lb_next: '次の写真',
       skills_title: 'できること',
@@ -628,12 +628,11 @@ body.lb-open{overflow:hidden}
       about_title: 'About',
       about_p1: 'I do indie game promotion and translation. I introduce games to people and connect developers with media.',
       about_p2: 'In translation I choose the wording that fits the context, and at events I have run booths and interpreted in three languages.',
-      about_p3: 'I translate remotely, and do on-site work in Tokyo.',
+      works_intro: 'Actual project details and samples can be shared if you would like to see them.',
       lang_kr_name: 'Korean', lang_kr_lv: 'Native',
       lang_jp_name: 'Japanese',
       lang_en_name: 'English', lang_en_lv: 'Business',
       works_title: 'Works',
-      mail_hint: 'Write here and I will reply right away.',
       mail_copy: 'Copy hongjunpyo808@gmail.com',
       w1_kicker: 'Jan–Jul 2026 · Steam · Korean indie visual novel',
       w1_title: 'Heartache You',
@@ -687,6 +686,7 @@ body.lb-open{overflow:hidden}
       cap_bsp_booth2: 'Booth view with the campaign sign',
       cap_bsp_pass: 'BitSummit sponsor pass and HYPER REAL jacket',
       cap_br_entry: 'Beaver Rocks banner at DDP Art Hall A1 entrance',
+      cap_br_duo: 'At the booth with the developer I interpreted for',
       cap_br_booth_wide: 'SAEKO booth, wide view',
       lb_close: 'Close', lb_prev: 'Previous photo', lb_next: 'Next photo',
       skills_title: 'What I Can Do',
