@@ -1,0 +1,1016 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf9f7">
+<title>홍준표 포트폴리오</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#faf9f7;
+  --bg-2:#f1f0ec;
+  --ink:#1c1c1a;
+  --ink-2:#4c4c48;
+  --ink-3:#807e77;
+  --line:#e3e1da;
+  --line-strong:#c9c6bc;
+}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{
+  margin:0;min-height:100vh;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans KR","Segoe UI",sans-serif;
+  font-size:16px;line-height:1.75;overflow-x:hidden;
+  padding-bottom:env(safe-area-inset-bottom);-webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:3px}
+a:hover{text-decoration-color:currentColor}
+h1,h2,h3,h4{margin:0;font-weight:700;line-height:1.35;letter-spacing:0}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+figure{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.wrap{width:min(780px,calc(100% - 40px));margin-inline:auto}
+
+.topbar{position:sticky;top:0;z-index:50;background:rgba(250,249,247,.96);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.topbar-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px}
+.brand{font-size:.92rem;font-weight:600;color:var(--ink);white-space:nowrap}
+.brand span{color:var(--ink-3);margin:0 .3em}
+.langs{display:flex;gap:2px}
+.langs button{min-width:40px;min-height:44px;color:var(--ink-3);font-size:.84rem;font-weight:500}
+.langs button[aria-pressed="true"]{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.navrow{border-top:1px solid var(--line);overflow-x:auto;min-width:0;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.navrow::-webkit-scrollbar{display:none}
+.navrow ul{display:flex;gap:18px;width:max-content;padding:0}
+.navrow a{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap;color:var(--ink-2);font-size:.88rem;text-decoration:none}
+.navrow a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+
+.hero{padding:32px 0 6px}
+.hero-grid{display:grid;gap:22px;align-items:start}
+@media(min-width:720px){.hero-grid{grid-template-columns:200px minmax(0,1fr);gap:36px}}
+.hero-photo{width:100%;max-width:200px}
+.hero-photo img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;background:var(--bg-2)}
+.hero-photo figcaption{margin-top:6px;font-size:.76rem;color:var(--ink-3);line-height:1.5}
+.hero-text{min-width:0}
+.hero-name{font-size:clamp(1.9rem,7vw,2.4rem);line-height:1.15}
+.hero-name-sub{margin-top:6px;font-size:.95rem;color:var(--ink-3)}
+.hero-roles{margin-top:14px;font-size:.9rem;color:var(--ink-2)}
+.hero-lead{margin-top:12px;max-width:48ch;font-size:1rem;color:var(--ink)}
+.stats{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
+.stat{display:flex;align-items:baseline;gap:6px;min-width:0}
+.stat .n{font-weight:700;font-size:.95rem;color:var(--ink);white-space:nowrap}
+.stat .l{font-size:.82rem;color:var(--ink-3)}
+
+.section{padding:44px 0 6px;border-top:1px solid var(--line);margin-top:44px}
+.sec-head{margin-bottom:22px}
+.sec-head h2{font-size:1.3rem}
+.sec-intro{margin-top:8px;max-width:62ch;color:var(--ink-2);font-size:.95rem}
+
+.about-grid{display:grid;gap:24px}
+@media(min-width:760px){.about-grid{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:36px;align-items:start}}
+.about-copy p{color:var(--ink);font-size:.98rem;line-height:1.85}
+.about-copy p + p{margin-top:12px}
+.plaque{border-top:1px solid var(--line);padding-top:14px}
+.plaque h3{font-size:.95rem;margin-bottom:6px}
+.lang-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:6px 0;font-size:.9rem}
+.lang-row .lang{color:var(--ink)}
+.lang-row .lvl{color:var(--ink-3);font-size:.84rem;text-align:right}
+.plaque .note{margin-top:8px;font-size:.82rem;color:var(--ink-3);line-height:1.6}
+h3.sub{font-size:1rem;margin:30px 0 8px}
+.ws-grid{display:grid;gap:16px 24px;grid-template-columns:1fr}
+@media(min-width:640px){.ws-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ws{padding-top:10px;border-top:1px solid var(--line);min-width:0}
+.ws h4{font-size:.94rem;margin-bottom:4px}
+.ws p{font-size:.88rem;color:var(--ink-2);line-height:1.7}
+
+.work{border-top:1px solid var(--line);padding:26px 0 6px;min-width:0}
+.work-kicker{font-size:.8rem;color:var(--ink-3)}
+.work-title{font-size:1.3rem;margin-top:4px}
+.work-sub{font-size:.88rem;color:var(--ink-3);margin-top:2px}
+.work-role{margin-top:8px;font-size:.93rem;color:var(--ink);max-width:70ch}
+.work-meta{margin-top:2px;font-size:.83rem;color:var(--ink-3)}
+.work-body{margin-top:10px;display:grid;gap:4px;max-width:72ch;color:var(--ink-2);font-size:.93rem;line-height:1.75}
+.work-body li{position:relative;padding-left:14px;font-size:.91rem;color:var(--ink-2);line-height:1.72}
+.work-body li::before{content:"-";position:absolute;left:0;top:0;color:var(--ink-3)}
+.w-metrics{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}
+.w-metric{display:flex;align-items:baseline;gap:6px;min-width:0}
+.w-metric .n{font-weight:700;font-size:.92rem;color:var(--ink);white-space:nowrap}
+.w-metric .l{font-size:.78rem;color:var(--ink-3);line-height:1.4}
+.framed img{width:100%;height:auto;display:block;background:var(--bg-2)}
+.framed figcaption{padding:4px 0 0;font-size:.76rem;color:var(--ink-3);line-height:1.4}
+.work-media{display:grid;gap:12px;margin-top:16px;grid-template-columns:1fr}
+@media(min-width:640px){.work-media.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:640px){.work-media.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.work-link{display:inline-block;margin-top:12px;font-size:.9rem;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+
+.timeline{margin-top:4px}
+.timeline li{display:grid;gap:2px 24px;padding:16px 0;border-top:1px solid var(--line)}
+.timeline li:first-child{border-top:0;padding-top:0}
+@media(min-width:680px){.timeline li{grid-template-columns:170px minmax(0,1fr)}}
+.e-date{font-size:.86rem;color:var(--ink-3)}
+.e-place{font-size:.8rem;color:var(--ink-3)}
+.e-title{font-size:1rem;color:var(--ink)}
+.e-role{margin-top:2px;font-size:.85rem;color:var(--ink-2)}
+.e-desc{margin-top:4px;font-size:.9rem;color:var(--ink-2);max-width:72ch;line-height:1.75}
+
+.gal-group{margin-top:28px}
+.gal-group h3{font-size:.98rem;margin-bottom:8px;color:var(--ink);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.gal-group h3 small{font-weight:400;font-size:.78rem;color:var(--ink-3)}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+@media(min-width:700px){.shots{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}}
+.shot{display:flex;flex-direction:column;text-align:left;min-width:0}
+.shot .ph{display:block;aspect-ratio:1/1;width:100%;overflow:hidden;background:var(--bg-2)}
+.shot img{width:100%;height:100%;object-fit:cover}
+.shot .cap{display:block;padding:4px 0 0;font-size:.72rem;line-height:1.4;color:var(--ink-3)}
+
+.skills-grid{display:grid;gap:24px}
+@media(min-width:760px){.skills-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px;align-items:start}}
+.sk-list li{padding:6px 0;border-top:1px solid var(--line);font-size:.92rem;color:var(--ink)}
+.sk-list li:first-child{border-top:0}
+.tool-row{display:grid;grid-template-columns:minmax(96px,auto) minmax(0,1fr);gap:2px 14px;padding:6px 0;font-size:.88rem}
+.tool-row .tn{color:var(--ink);font-weight:600}
+.tool-row .td{color:var(--ink-3);font-size:.84rem;line-height:1.55}
+
+.contact-lead{color:var(--ink-2);max-width:60ch;font-size:.95rem}
+.mail-row{margin-top:12px}
+.mail{display:inline-block;font-size:clamp(1.05rem,4vw,1.3rem);font-weight:700;color:var(--ink);word-break:break-all;-webkit-user-select:text;user-select:text}
+.channels{display:grid;gap:0;margin-top:20px;border-top:1px solid var(--line)}
+.channel{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;min-height:44px}
+.channel .cl{font-size:.84rem;color:var(--ink-3)}
+.channel .cv{font-size:.9rem;color:var(--ink)}
+a.channel:hover .cv{text-decoration:underline;text-underline-offset:3px}
+
+footer{margin-top:56px;border-top:1px solid var(--line);padding:18px 0 calc(28px + env(safe-area-inset-bottom))}
+footer p{font-size:.76rem;color:var(--ink-3)}
+
+.lightbox{position:fixed;inset:0;z-index:120;display:flex;flex-direction:column;background:#111;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.lightbox[hidden]{display:none}
+.lb-top{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;gap:10px}
+.lb-count{font-size:.85rem;color:#ccc}
+.lb-close{min-width:44px;min-height:44px;color:#fff;font-size:1.3rem;display:inline-flex;align-items:center;justify-content:center}
+.lb-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:4px 8px;gap:8px}
+.lb-img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.lb-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px 14px}
+.lb-arrow{min-width:48px;min-height:44px;color:#fff;font-size:1.3rem;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.lb-cap{flex:1;text-align:center;font-size:.84rem;color:#ddd;line-height:1.45;padding:0 4px}
+body.lb-open{overflow:hidden}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none !important}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-row">
+    <div class="brand">洪 準杓<span>·</span>Junpyo Hong</div>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-lang="kr" aria-pressed="true" data-i18n-aria="aria_kr">KR</button>
+      <button type="button" data-lang="jp" aria-pressed="false" data-i18n-aria="aria_jp">JP</button>
+      <button type="button" data-lang="en" aria-pressed="false" data-i18n-aria="aria_en">EN</button>
+    </div>
+  </div>
+  <nav class="navrow" aria-label="Sections">
+    <div class="wrap">
+      <ul>
+        <li><a href="#about" data-i18n="nav_about">소개</a></li>
+        <li><a href="#works" data-i18n="nav_works">실적</a></li>
+        <li><a href="#events" data-i18n="nav_events">현장</a></li>
+        <li><a href="#photos" data-i18n="nav_photos">사진</a></li>
+        <li><a href="#skills" data-i18n="nav_skills">역량</a></li>
+        <li><a href="#contact" data-i18n="nav_contact">연락</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <!-- ══ HERO ══════════════════════════════ -->
+  <section class="hero wrap" aria-label="Profile">
+    <div class="hero-grid">
+      <figure class="hero-photo">
+        <img src="assets/profile_event.jpg" width="800" height="800" alt="홍준표 — TGS 2026 HYPER REAL 부스" data-i18n-alt="hero_photo_alt">
+        <figcaption data-i18n="hero_photo_cap">TGS 2026 — HYPER REAL 부스</figcaption>
+      </figure>
+      <div class="hero-text">
+        <h1 class="hero-name" data-i18n="hero_name">홍준표</h1>
+        <p class="hero-name-sub" data-i18n="hero_name_sub">洪 準杓 · Junpyo Hong</p>
+        <p class="hero-roles" data-i18n="hero_roles">게임 프로모션 · PR · 번역 · 현장 통역</p>
+        <p class="hero-lead" data-i18n="hero_lead">한국어·일본어·영어 세 언어로, 게임이 국경을 넘도록. 번역과 현장 운영의 실무로 인디 게임의 해외 전개를 돕습니다.</p>
+        <div class="stats">
+          <div class="stat"><div class="n">3</div><div class="l" data-i18n="stat1_l">사용 언어 (KR·JP·EN)</div></div>
+          <div class="stat"><div class="n">4</div><div class="l" data-i18n="stat2_l">인디 게임 행사 현장 (2025–2026)</div></div>
+          <div class="stat"><div class="n">≈5,000</div><div class="l" data-i18n="stat3_l">번역·검수한 스크립트 행</div></div>
+          <div class="stat"><div class="n">93</div><div class="l" data-i18n="stat4_l">담당 스크립트 파일</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ ABOUT ═════════════════════════════ -->
+  <section id="about" class="section wrap">
+    <div class="sec-head">
+      <h2 data-i18n="about_title">소개와 일하는 방식</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-copy">
+        <p data-i18n="about_p1"></p>
+        <p data-i18n="about_p2"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ WORKS ═════════════════════════════ -->
+  <section id="works" class="section wrap">
+    <div class="sec-head">
+      <h2 data-i18n="works_title">실적과 크레딧</h2>
+      <p class="sec-intro" data-i18n="works_intro"></p>
+    </div>
+
+    <article class="work">
+      <div class="work-kicker" data-i18n="w1_kicker"></div>
+      <h3 class="work-title" data-i18n="w1_title"></h3>
+      <div class="work-sub" data-i18n="w1_sub"></div>
+      <p class="work-role" data-i18n="w1_role"></p>
+      <p class="work-meta" data-i18n="w1_meta"></p>
+      <ul class="work-body">
+        <li data-i18n="w1_b1"></li>
+        <li data-i18n="w1_b2"></li>
+        <li data-i18n="w1_b3"></li>
+        <li data-i18n="w1_b4"></li>
+        <li data-i18n="w1_b5"></li>
+        <li data-i18n="w1_b6"></li>
+      </ul>
+      <div class="w-metrics">
+        <div class="w-metric"><div class="n">93</div><div class="l" data-i18n="w1_m1l"></div></div>
+        <div class="w-metric"><div class="n">≈5,000</div><div class="l" data-i18n="w1_m2l"></div></div>
+        <div class="w-metric"><div class="n">≈60</div><div class="l" data-i18n="w1_m3l"></div></div>
+        <div class="w-metric"><div class="n">277</div><div class="l" data-i18n="w1_m4l"></div></div>
+        <div class="w-metric"><div class="n">45 / 61</div><div class="l" data-i18n="w1_m5l"></div></div>
+      </div>
+      <div class="work-media cols-3">
+        <figure class="framed"><img src="assets/w_heartache_logo_kr.jpg" width="584" height="399" alt="" data-i18n-alt="w1_cap_kr" loading="lazy"><figcaption data-i18n="w1_cap_kr"></figcaption></figure>
+        <figure class="framed"><img src="assets/w_heartache_logo_jp.jpg" width="713" height="399" alt="" data-i18n-alt="w1_cap_jp" loading="lazy"><figcaption data-i18n="w1_cap_jp"></figcaption></figure>
+        <figure class="framed"><img src="assets/w_heartache_credits.jpg" width="475" height="360" alt="" data-i18n-alt="w1_cap_credit" loading="lazy"><figcaption data-i18n="w1_cap_credit"></figcaption></figure>
+      </div>
+    </article>
+
+    <article class="work">
+    <div class="work-kicker" data-i18n="w4_kicker"></div>
+    <h3 class="work-title" data-i18n="w4_title"></h3>
+    <p class="work-role" data-i18n="w4_role"></p>
+    <p class="work-body" data-i18n="w4_body" style="display:block"></p>
+    <div class="work-media" style="margin-top:16px">
+      <figure class="framed"><img src="assets/w_onebuttonhero.jpg" width="900" height="506" alt="" data-i18n-alt="w4_cap" loading="lazy"><figcaption data-i18n="w4_cap"></figcaption></figure>
+    </div>
+  </article>
+
+    <article class="work">
+    <div class="work-kicker" data-i18n="w3_kicker"></div>
+    <h3 class="work-title" data-i18n="w3_title"></h3>
+    <p class="work-role" data-i18n="w3_role"></p>
+    <p class="work-body" data-i18n="w3_body" style="display:block"></p>
+    <a class="work-link" href="https://youtu.be/amKzDskVqdY" target="_blank" rel="noopener" data-i18n="link_watch">영상 보기</a>
+  </article>
+
+<article class="work">
+      <div class="work-kicker" data-i18n="w5_kicker"></div>
+      <h3 class="work-title" data-i18n="w5_title"></h3>
+      <div class="work-sub">No-Love Zone</div>
+      <p class="work-role" data-i18n="w5_body"></p>
+    </article>
+  </section>
+
+  <!-- ══ EVENTS ════════════════════════════ -->
+  <section id="events" class="section wrap">
+    <div class="sec-head">
+      <h2 data-i18n="events_title">행사와 현장 경험</h2>
+      <p class="sec-intro" data-i18n="events_intro"></p>
+    </div>
+    <ul class="timeline">
+      <li>
+        <div><div class="e-date">2026.09.19</div><div class="e-place" data-i18n="e4_place">치바 · 마쿠하리멧세</div></div>
+        <div><h3 class="e-title">Tokyo Game Show 2026</h3><div class="e-role" data-i18n="e4_role"></div><p class="e-desc" data-i18n="e4_desc"></p></div>
+      </li>
+      <li>
+        <div><div class="e-date">2026.08.14–16</div><div class="e-place" data-i18n="e3_place">부산 · BEXCO</div></div>
+        <div><h3 class="e-title">BIC 2026 — NAME OF THE WILL</h3><div class="e-role" data-i18n="e3_role"></div><p class="e-desc" data-i18n="e3_desc"></p></div>
+      </li>
+      <li>
+        <div><div class="e-date">2026.05.23–24</div><div class="e-place" data-i18n="e2_place">교토 · 미야코멧세</div></div>
+        <div><h3 class="e-title">BitSummit PUNCH 2026</h3><div class="e-role" data-i18n="e2_role"></div><p class="e-desc" data-i18n="e2_desc"></p></div>
+      </li>
+      <li>
+        <div><div class="e-date">2025.12.05–07</div><div class="e-place" data-i18n="e1_place">서울 · DDP 아트홀</div></div>
+        <div><h3 class="e-title">Beaver Rocks 2025</h3><div class="e-role" data-i18n="e1_role"></div><p class="e-desc" data-i18n="e1_desc"></p></div>
+      </li>
+      <li>
+        <div><div class="e-date">2025.08</div><div class="e-place" data-i18n="e5_place">도쿄 · Tokyo Big Sight</div></div>
+        <div><h3 class="e-title">Comic Market C106</h3><div class="e-role" data-i18n="e5_role"></div><p class="e-desc" data-i18n="e5_desc"></p></div>
+      </li>
+      <li>
+        <div><div class="e-date" data-i18n="e6_date">매월</div><div class="e-place" data-i18n="e6_place">도쿄</div></div>
+        <div><h3 class="e-title">Tokyo Indies</h3><div class="e-role" data-i18n="e6_role"></div><p class="e-desc" data-i18n="e6_desc"></p></div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ══ GALLERY ═══════════════════════════ -->
+  <section id="photos" class="section wrap">
+    <div class="sec-head">
+      <h2 data-i18n="gallery_title">사진 기록</h2>
+      <p class="sec-intro" data-i18n="gallery_intro"></p>
+    </div>
+
+    <div class="gal-group">
+      <h3><span>Tokyo Game Show 2026</span><small data-i18n="g_tgs">치바 · 마쿠하리멧세 · 2026.09.19</small></h3>
+      <div class="shots">
+        <button class="shot" type="button" data-full="assets/g_tgs_booth.jpg" data-cap="cap_tgs_booth"><span class="ph"><img src="assets/thumbs/g_tgs_booth.jpg" alt="" loading="lazy"></span><span class="cap" data-i18n="cap_tgs_booth"></span></button>
+        <button class="shot" type="button" data-full="assets/g_tgs_demo.jpg" data-cap="cap_tgs_demo"><span class="ph"><img src="assets/thumbs/g_tgs_demo.jpg" alt="" loading="lazy"></span><span class="cap" data-i18n="cap_tgs_demo"></span></button>
+        <button class="shot" type="button" data-full="assets/g_tgs_posters.jpg" data-cap="cap_tgs_posters"><span class="ph"><img src="assets/thumbs/g_tgs_posters.jpg" alt="" loading="lazy"></span><span class="cap" data-i18n="cap_tgs_posters"></span></button>
+        <button class="shot" type="button" data-full="assets/g_tgs_nameofwill.jpg" data-cap="cap_tgs_nameofwill"><span class="ph"><img src="assets/thumbs/g_tgs_nameofwill.jpg" alt="" loading="lazy"></span><span class="cap" data-i18n="cap_tgs_nameofwill"></span></button>
+        <button class="shot" type="button" data-full="assets/g_tgs_mask.jpg" data-cap="cap_tgs_mask"><span class="ph"><img src="assets/thumbs/g_tgs_mask.jpg" alt="" loading="lazy"></span><span class="cap" data-i18n="cap_tgs_mask"></span></button>
+        <button class="shot" type="button" data-full="assets/g_tgs_mask_full.jpg" data-cap="cap_tgs_mask_full"><span class="ph"><img src="assets/thumbs/g_tgs_mask_full.jpg" alt="" loading="lazy"></span><span class="cap" data-i18n="cap_tgs_mask_full"></span></button>
+      </div>
+    </div>
+    <div class="gal-group">
+      <h3><span>BIC 2026</span><small data-i18n="g_bic">부산 · BEXCO · 2026.08.14–16</small></h3>
+      <div class="shots">
+        <button class="shot" type="button" data-full="assets/g_bic_exterior.jpg" data-cap="cap_bic_exterior"><span class="ph"><img src="assets/thumbs/g_bic_exterior.jpg" alt="" loading="lazy"></span><span class="cap" data-i18n="cap_bic_exterior"></span></button>
+        <button class="shot" type="button" data-full="assets/g_bic_booth_open.jpg" data-cap="cap_bic_booth_open"><span class="ph"><img src="assets/thumbs/g_bic_booth_open.jpg" alt="" loading="lazy"></span><span class="cap" data-i18n="cap_bic_booth_open"></span></button>
+        <button class="shot" type="button" data-full="assets/g_bic_poster.jpg" data-cap="cap_bic_poster"><span class="ph"><img src="assets/thumbs/g_bic_poster.jpg" alt="" loading="lazy"></span><span class="cap" data-i18n="cap_bic_poster"></span></button>
+        <button class="shot" type="button" data-full="assets/g_bic_booth.jpg" data-cap="cap_bic_booth"><span class="ph"><img src="assets/thumbs/g_bic_booth.jpg" alt="" loading="lazy"></span><span class="cap" data-i18n="cap_bic_booth"></span></button>
+        <button class="shot" type="button" data-full="assets/g_bic_demo.jpg" data-cap="cap_bic_demo"><span class="ph"><img src="assets/thumbs/g_bic_demo.jpg" alt="" loading="lazy"></span><span class="cap" data-i18n="cap_bic_demo"></span></button>
+        <button class="shot" type="button" data-full="assets/g_bic_visitors.jpg" data-cap="cap_bic_visitors"><span class="ph"><img src="assets/thumbs/g_bic_visitors.jpg" alt="" loading="lazy"></span><span class="cap" data-i18n="cap_bic_visitors"></span></button>
+        <button class="shot" type="button" data-full="assets/g_bic_staff.jpg" data-cap="cap_bic_staff"><span class="ph"><img src="assets/thumbs/g_bic_staff.jpg" alt="" loading="lazy"></span><span class="cap" data-i18n="cap_bic_staff"></span></button>
+      </div>
+    </div>
+    <div class="gal-group">
+      <h3><span>BitSummit PUNCH 2026</span><small data-i18n="g_bsp">교토 · 미야코멧세 · 2026.05.23–24</small></h3>
+      <div class="shots">
+        <button class="shot" type="button" data-full="assets/g_bsp_booth.jpg" data-cap="cap_bsp_booth"><span class="ph"><img src="assets/thumbs/g_bsp_booth.jpg" alt="" loading="lazy"></span><span class="cap" data-i18n="cap_bsp_booth"></span></button>
+        <button class="shot" type="button" data-full="assets/g_bsp_booth2.jpg" data-cap="cap_bsp_booth2"><span class="ph"><img src="assets/thumbs/g_bsp_booth2.jpg" alt="" loading="lazy"></span><span class="cap" data-i18n="cap_bsp_booth2"></span></button>
+        <button class="shot" type="button" data-full="assets/g_bsp_pass.jpg" data-cap="cap_bsp_pass"><span class="ph"><img src="assets/thumbs/g_bsp_pass.jpg" alt="" loading="lazy"></span><span class="cap" data-i18n="cap_bsp_pass"></span></button>
+      </div>
+    </div>
+    <div class="gal-group">
+      <h3><span>Beaver Rocks 2025</span><small data-i18n="g_br">서울 · DDP 아트홀 · 2025.12.05–07</small></h3>
+      <div class="shots">
+        <button class="shot" type="button" data-full="assets/g_br_entry.jpg" data-cap="cap_br_entry"><span class="ph"><img src="assets/thumbs/g_br_entry.jpg" alt="" loading="lazy"></span><span class="cap" data-i18n="cap_br_entry"></span></button>
+        <button class="shot" type="button" data-full="assets/g_br_stage.jpg" data-cap="cap_br_stage"><span class="ph"><img src="assets/thumbs/g_br_stage.jpg" alt="" loading="lazy"></span><span class="cap" data-i18n="cap_br_stage"></span></button>
+        <button class="shot" type="button" data-full="assets/g_br_booth.jpg" data-cap="cap_br_booth"><span class="ph"><img src="assets/thumbs/g_br_booth.jpg" alt="" loading="lazy"></span><span class="cap" data-i18n="cap_br_booth"></span></button>
+        <button class="shot" type="button" data-full="assets/g_br_booth_wide.jpg" data-cap="cap_br_booth_wide"><span class="ph"><img src="assets/thumbs/g_br_booth_wide.jpg" alt="" loading="lazy"></span><span class="cap" data-i18n="cap_br_booth_wide"></span></button>
+        <button class="shot" type="button" data-full="assets/g_br_pass.jpg" data-cap="cap_br_pass"><span class="ph"><img src="assets/thumbs/g_br_pass.jpg" alt="" loading="lazy"></span><span class="cap" data-i18n="cap_br_pass"></span></button>
+      </div>
+    </div>
+    <div class="gal-group">
+      <h3><span data-i18n="g_works">작품과 패스</span><small data-i18n="g_works_sub">크레딧 · 로고 · 패스</small></h3>
+      <div class="shots">
+        <button class="shot" type="button" data-full="assets/w_onebuttonhero.jpg" data-cap="cap_w_obh"><span class="ph"><img src="assets/thumbs/w_onebuttonhero.jpg" alt="" loading="lazy"></span><span class="cap" data-i18n="cap_w_obh"></span></button>
+        <button class="shot" type="button" data-full="assets/w_tgs_pass.jpg" data-cap="cap_w_tgspass"><span class="ph"><img src="assets/thumbs/w_tgs_pass.jpg" alt="" loading="lazy"></span><span class="cap" data-i18n="cap_w_tgspass"></span></button>
+        <button class="shot" type="button" data-full="assets/w_heartache_credits.jpg" data-cap="cap_w_credits"><span class="ph"><img src="assets/thumbs/w_heartache_credits.jpg" alt="" loading="lazy"></span><span class="cap" data-i18n="cap_w_credits"></span></button>
+        <button class="shot" type="button" data-full="assets/w_heartache_logo_kr.jpg" data-cap="cap_w_logo_kr"><span class="ph"><img src="assets/thumbs/w_heartache_logo_kr.jpg" alt="" loading="lazy"></span><span class="cap" data-i18n="cap_w_logo_kr"></span></button>
+        <button class="shot" type="button" data-full="assets/w_heartache_logo_jp.jpg" data-cap="cap_w_logo_jp"><span class="ph"><img src="assets/thumbs/w_heartache_logo_jp.jpg" alt="" loading="lazy"></span><span class="cap" data-i18n="cap_w_logo_jp"></span></button>
+      </div>
+    </div>
+
+    <div class="gal-group">
+      <h3><span data-i18n="g_art">그림</span><small data-i18n="g_art_sub">고양이 유화</small></h3>
+      <div class="shots">
+        <button class="shot" type="button" data-full="assets/profile_cat.jpg" data-cap="cap_cat"><span class="ph"><img src="assets/thumbs/profile_cat.jpg" alt="" loading="lazy"></span><span class="cap" data-i18n="cap_cat"></span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SKILLS ════════════════════════════ -->
+  <section id="skills" class="section wrap">
+    <div class="sec-head">
+      <h2 data-i18n="skills_title">역량과 도구</h2>
+    </div>
+    <div class="skills-grid">
+      <div>
+        <ul class="sk-list">
+          <li data-i18n="sk1"></li>
+          <li data-i18n="sk2"></li>
+          <li data-i18n="sk3"></li>
+          <li data-i18n="sk4"></li>
+          <li data-i18n="sk5"></li>
+          <li data-i18n="sk6"></li>
+          <li data-i18n="sk7"></li>
+        </ul>
+      </div>
+      <aside class="plaque">
+        <h3 data-i18n="sk_langs_h">언어</h3>
+        <div class="tool-row"><span class="tn" data-i18n="lang_kr_name">한국어</span><span class="td" data-i18n="lang_kr_lv">모국어</span></div>
+        <div class="tool-row"><span class="tn" data-i18n="lang_jp_name">일본어</span><span class="td">JLPT N1</span></div>
+        <div class="tool-row"><span class="tn" data-i18n="lang_en_name">영어</span><span class="td" data-i18n="lang_en_lv">비즈니스</span></div>
+        <h3 style="margin-top:24px" data-i18n="sk_tools_h">도구</h3>
+        <div class="tool-row"><span class="tn">Unity</span><span class="td" data-i18n="tool1_d"></span></div>
+        <div class="tool-row"><span class="tn">Steam</span><span class="td" data-i18n="tool2_d"></span></div>
+        <div class="tool-row"><span class="tn">Google Workspace</span><span class="td" data-i18n="tool3_d"></span></div>
+        <div class="tool-row"><span class="tn">Notion</span><span class="td" data-i18n="tool4_d"></span></div>
+        <div class="tool-row"><span class="tn">X (Twitter)</span><span class="td" data-i18n="tool5_d"></span></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ══ CONTACT ═══════════════════════════ -->
+  <section id="contact" class="section wrap">
+    <div class="sec-head">
+      <h2 data-i18n="contact_title">연락과 채널</h2>
+      <p class="contact-lead" data-i18n="contact_lead"></p>
+    </div>
+    <div class="mail-row">
+      <span class="mail">hongjunpyo808@gmail.com</span>
+    </div>
+    <div class="channels">
+      <a class="channel" href="https://x.com/junpyo_hong_loc" target="_blank" rel="noopener">
+        <span class="cl" data-i18n="contact_x_l">X (Twitter)</span>
+        <span class="cv">@junpyo_hong_loc<span class="arrow">↗</span></span>
+      </a>
+      <a class="channel" href="https://www.linkedin.com/in/junpyo-hong-loc/" target="_blank" rel="noopener">
+        <span class="cl">LinkedIn</span>
+        <span class="cv">in/junpyo-hong-loc<span class="arrow">↗</span></span>
+      </a>
+      <a class="channel" href="https://youtrust.jp/users/7b9c9a0f9e30b7a166f7ad67273e64ac" target="_blank" rel="noopener">
+        <span class="cl">YOUTRUST</span>
+        <span class="cv"><span data-i18n="contact_yt_v">프로필 보기</span><span class="arrow">↗</span></span>
+      </a>
+      <div class="channel">
+        <span class="cl" data-i18n="contact_loc_l">거점</span>
+        <span class="cv" data-i18n="contact_loc">도쿄, 일본</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p data-i18n="footer_note">© 2026 홍준표 (Junpyo Hong) · 최종 업데이트 2026년 12월</p>
+  </div>
+</footer>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo">
+  <div class="lb-top">
+    <span class="lb-count" id="lbCount"></span>
+    <button class="lb-close" id="lbClose" type="button" aria-label="Close" data-i18n-aria="lb_close">✕</button>
+  </div>
+  <div class="lb-stage">
+    <img class="lb-img" id="lbImg" src="" alt="">
+  </div>
+  <div class="lb-bottom">
+    <button class="lb-arrow" id="lbPrev" type="button" aria-label="Previous" data-i18n-aria="lb_prev">‹</button>
+    <p class="lb-cap" id="lbCap"></p>
+    <button class="lb-arrow" id="lbNext" type="button" aria-label="Next" data-i18n-aria="lb_next">›</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var I18N = {
+    kr: {
+      doc_title: '홍준표 포트폴리오',
+      aria_kr: '한국어', aria_jp: '일본어', aria_en: '영어',
+      nav_about: '소개', nav_works: '실적', nav_events: '현장', nav_photos: '사진', nav_skills: '역량', nav_contact: '연락',
+
+      hero_name: '홍준표',
+      hero_name_sub: '洪 準杓 · Junpyo Hong',
+      hero_photo_alt: '홍준표 — TGS 2026 HYPER REAL 부스',
+      hero_photo_cap: 'TGS 2026 — HYPER REAL 부스',
+      g_art: '그림', g_art_sub: '고양이 유화',
+      cap_cat: '고양이 유화',
+                  hero_roles: '게임 프로모션 · PR · 번역 · 현장 통역',
+      hero_lead: '한국어·일본어·영어 기반의 인디 게임 번역 및 현장 통역.',
+      stat1_l: '사용 언어 (KR·JP·EN)',
+      stat2_l: '인디 게임 행사 현장 (2025–2026)',
+      stat3_l: '번역·검수한 스크립트 행',
+      stat4_l: '담당 스크립트 파일',
+      about_title: '소개',
+      about_p1: '도쿄에서 인디 게임 프로모션과 번역을 합니다. 게임을 사람에게 소개하고 개발자와 미디어 사이를 잇고, 한국어 원문을 일본어·영어로 옮깁니다.',
+      about_p2: '인디 게임과 밈, 해외 커뮤니티 반응을 살피며 번역어를 고르며, 오프라인 행사에서는 3개 국어 부스 운영과 통역을 담당.',
+      lang_kr_name: '한국어', lang_kr_lv: '모국어',
+      lang_jp_name: '일본어',
+      lang_en_name: '영어', lang_en_lv: '비즈니스',
+
+      works_title: '실적',
+      works_intro: '필요하신 경우 구체적인 실적 내용과 실제 작업물 일부도 공유해 드릴 수 있습니다.',
+      w1_kicker: '2026.01–07 · Steam · 한국 인디 비주얼 노벨',
+      w1_title: '『심장에 해로워』',
+      w1_sub: '心臓にやばい · Heartache You',
+      w1_role: '한국어→일본어 전체 번역, 한국어→영어 공동 번역, LQA, 일본어 제목 로고 제작',
+      w1_meta: 'Digital Cakeshop (한국) · 2026년 10월 9일 Steam 출시',
+      w1_b1: '스크립트 93개 파일, 약 5,000행 번역',
+      w1_b2: '용어집 약 60개 항목을 4개 언어로 작성',
+      w1_b3: '일본어판 제목 로고 제작',
+      w1_b4: '줄바꿈 깨짐 277곳 수정',
+      w1_b5: '수정 보고 61건 중 45건 직접 발견 (한국어 원문 오류 12건, 폰트에 없는 문자 치환 등)',
+      w1_b6: '엔딩 크레딧 Localization Support에 일본어 번역·영어 번역으로 이름 등재',
+      w1_m1l: '스크립트 파일', w1_m2l: '스크립트 행', w1_m3l: '용어집 항목 (4개 언어)', w1_m4l: '줄바꿈 깨짐 수정', w1_m5l: '직접 찾은 수정 보고',
+      w1_cap_kr: '한국어판 로고', w1_cap_jp: '일본어판 로고 (제작 담당)', w1_cap_credit: '엔딩 크레딧 — Localization Support',
+
+      w3_kicker: '2025.07 · 개인 제작 · Unity',
+      w3_title: '『Lance of Longinus』',
+      w3_role: '기획 · Unity 구현 · 디자인 (1인 제작)',
+      w3_body: '자석으로 쇠를 끌어당겨 적에게 부딪혀 넘어뜨리는 탑뷰 액션. 1인 제작.',
+      link_watch: '영상 보기',
+
+      w4_kicker: '2025.10 · 팀 제작 · 전시',
+      w4_title: '『One Button Hero』',
+      w4_role: '게임 디자인(전체), 부스용 프로모션 영상',
+      w4_body: 'Enter 키 하나로 플레이하는 게임. 전체 게임 디자인과 부스용 프로모션 영상 제작 담당.',
+      w4_cap: '전시 부스 모습',
+
+      w5_kicker: '진행 중 · 퍼블리셔 소개',
+      w5_title: '『絶対恋愛禁止区域』',
+      w5_body: '퍼블리셔 소개 및 연결 진행 중',
+
+      events_title: '행사 현장',
+      events_intro: '2025년 12월 Beaver Rocks를 시작으로 여러 인디 게임 행사 현장에 참여.',
+      e1_place: '서울 · DDP 아트홀',
+      e1_role: 'HYPER REAL 부스 — 방문객 안내, 개발자 인터뷰 통역',
+      e1_desc: '서울 DDP에서 열린 인디 게임 행사. 『SAEKO』 부스 방문객 안내 및 개발자 인터뷰 통역 담당.',
+      e2_place: '교토 · 미야코멧세',
+      e2_role: 'HYPER REAL 부스 — 『SAEKO』 등 3개 타이틀 시연 안내, 통역, 미디어 대응, 설치·철수',
+      e2_desc: '교토 미야코멧세에서 열린 BitSummit PUNCH. 『SAEKO』 등 3개 타이틀의 시연 안내, 통역, 미디어 대응과 부스 설치·철수 전반을 담당.',
+      e3_place: '부산 · BEXCO',
+      e3_role: 'HYPER REAL 부스 운영 (한국어·일본어·영어)',
+      e3_desc: '『NAME OF THE WILL』(Zeitgeist Studio) 부스 운영. 데모 버그 2건(위치·조작·증상·회피법) 보고 및 한국어 소개문 3건 수정. 현장에서 받은 한국 퍼블리셔의 면담 요청을 회사에 전달해 TGS 미팅으로 연결.',
+      e4_place: '치바 · 마쿠하리멧세',
+      e4_role: 'HYPER REAL 부스 운영·통역',
+      e4_desc: 'HYPER REAL 부스 운영과 통역 담당. BIC에서 연결한 한국 퍼블리셔와의 미팅을 TGS 현장에서 진행.',
+      e5_place: '도쿄 · Tokyo Big Sight',
+      e5_role: '동6홀 안내 스태프',
+      e5_desc: '여름 코믹마켓 C106 동6홀 안내 스태프.',
+      e6_date: '매월', e6_place: '도쿄',
+      e6_role: '참가·교류',
+      e6_desc: '매달 Tokyo Indies에 참가해 해외 개발자들과 교류하고, 현장에서 만난 팀들과 후속 연락을 이어가는 중.',
+
+      gallery_title: '사진',
+      gallery_intro: '행사 현장 기록. 사진을 누르면 크게 열립니다.',
+      g_bic: '부산 · BEXCO · 2026.08.14–16',
+      g_tgs: '치바 · 마쿠하리멧세 · 2026.09.19',
+      g_bsp: '교토 · 미야코멧세 · 2026.05.23–24',
+      g_br: '서울 · DDP 아트홀 · 2025.12.05–07',
+      g_works: '작품과 패스', g_works_sub: '크레딧 · 로고 · 패스',
+      cap_bic_exterior: 'BEXCO 전경 — BIC 2026 배너',
+      cap_bic_booth_open: '개장 전 HYPER REAL 부스',
+      cap_bic_poster: '『NAME OF THE WILL』 한국어 배포물',
+      cap_bic_booth: '부스 전경 — 시연 중인 방문객',
+      cap_bic_demo: '시연대와 방문객',
+      cap_bic_visitors: '부스에서 게임을 체험하는 방문객',
+      cap_bic_staff: '부스에 선 모습',
+      cap_tgs_booth: 'HYPER REAL 부스 전체',
+      cap_tgs_demo: '『SAEKO』·『SKY THE SCRAPER』 시연대',
+      cap_tgs_posters: '『DIGITAL EXORCIST』·『DOME-KING GARBAGE』 진열',
+      cap_tgs_nameofwill: '『NAME OF THE WILL』 시연대',
+      cap_tgs_mask: '부스 굿즈 가면을 쓴 모습',
+      cap_tgs_mask_full: 'HYPER REAL 재킷과 가면',
+      cap_bsp_booth: 'HYPER REAL 부스 — 『SAEKO』 등 3개 타이틀',
+      cap_bsp_booth2: '캠페인 사인이 함께 있는 부스 전경',
+      cap_bsp_pass: 'BitSummit 스폰서 패스와 HYPER REAL 재킷',
+      cap_br_entry: 'DDP 아트홀 A1 입구의 Beaver Rocks 배너',
+      cap_br_stage: 'Beaver Rocks 무대',
+      cap_br_booth: '『SAEKO』 부스 — 모니터와 배너',
+      cap_br_booth_wide: '『SAEKO』 부스 전경',
+      cap_br_pass: 'Beaver Rocks CREATOR 패스',
+      cap_w_obh: '『One Button Hero』 전시 부스',
+      cap_w_tgspass: 'TGS 2026 출전사 패스 (HYPER REAL)',
+      cap_w_credits: '『심장에 해로워』 엔딩 크레딧',
+      cap_w_logo_kr: '한국어판 타이틀 로고',
+      cap_w_logo_jp: '일본어판 타이틀 로고 (제작)',
+      lb_close: '닫기', lb_prev: '이전 사진', lb_next: '다음 사진',
+
+      skills_title: '할 수 있는 것',
+      sk_langs_h: '언어',
+      sk1: '게임 로컬라이즈 (한국어→일본어·영어)',
+      sk2: 'LQA, 용어집, 수정 보고서',
+      sk3: '현장 통역 (한국어·일본어·영어)',
+      sk4: '부스 운영, 미디어·퍼블리셔 응대',
+      sk5: '한국 시장 미디어·스트리머 리서치, PR 문안',
+      sk6: '게임 기획, Unity 구현',
+      sk7: '인디 게임·밈·해외 커뮤니티 반응 분석',
+      sk_tools_h: '도구',
+      tool1_d: '개인 제작 구현',
+      tool2_d: '스토어·빌드 확인, 크레딧 점검',
+      tool3_d: '용어집·수정 보고 시트, 문서·Drive',
+      tool4_d: '작업 정리와 기록',
+      tool5_d: '프로필 운영, 업계 소식·커뮤니티 반응 확인',
+
+      contact_title: '연락',
+      contact_lead: '연락은 이메일로.',
+      contact_x_l: 'X (Twitter)',
+      contact_yt_v: '프로필 보기',
+      contact_loc_l: '거점', contact_loc: '도쿄, 일본',
+      footer_note: '© 2026 홍준표 (Junpyo Hong) · 최종 업데이트 2026년 12월'
+    },
+
+    jp: {
+      doc_title: '洪 準杓 ポートフォリオ',
+      aria_kr: '韓国語', aria_jp: '日本語', aria_en: '英語',
+      nav_about: '紹介', nav_works: '実績', nav_events: '現場', nav_photos: '写真', nav_skills: 'スキル', nav_contact: '連絡',
+
+      hero_name: '洪 準杓',
+      hero_name_sub: 'ホン・ジュンピョ · Junpyo Hong',
+      hero_photo_alt: '洪 準杓 — TGS 2026 HYPER REALブース',
+      hero_photo_cap: 'TGS 2026 — HYPER REALブース',
+      g_art: '絵', g_art_sub: '猫の油彩画',
+      cap_cat: '猫の油彩画',
+                  hero_roles: 'ゲームプロモーション · PR · 翻訳 · 現場通訳',
+      hero_lead: 'インディーゲームの翻訳と現場通訳をしています。韓国語・日本語・英語で仕事をします。',
+      stat1_l: '使用言語（KR・JP・EN）',
+      stat2_l: 'インディーゲームイベント現場（2025–2026）',
+      stat3_l: '翻訳・確認したスクリプト行数',
+      stat4_l: '担当スクリプトファイル',
+      about_title: '紹介',
+      about_p1: '東京でインディーゲームのプロモーションと翻訳をしています。ゲームを人に紹介し、開発者とメディアをつなぎ、韓国語の原文を日本語・英語に訳します。',
+      about_p2: 'インディーゲームとミーム、海外コミュニティの反応を見て訳語を選びます。イベントでは韓国語・日本語・英語でブース運営と通訳を担当します。',
+      lang_kr_name: '韓国語', lang_kr_lv: 'ネイティブ',
+      lang_jp_name: '日本語',
+      lang_en_name: '英語', lang_en_lv: 'ビジネスレベル',
+
+      works_title: '実績',
+      works_intro: '必要に応じて、実績の詳細や実際の制作物の一部も共有できます。',
+      w1_kicker: '2026.01–07 · Steam · 韓国インディービジュアルノベル',
+      w1_title: '『心臓にやばい』',
+      w1_sub: 'Heartache You · 심장에 해로워',
+      w1_role: '韓国語→日本語 全体翻訳、韓国語→英語 共同翻訳、LQA、日本語題字ロゴの制作',
+      w1_meta: 'Digital Cakeshop（韓国）· 2026年10月9日 Steam配信',
+      w1_b1: 'スクリプト93ファイル・約5,000行の翻訳',
+      w1_b2: '用語集 約60項目を4言語で作成',
+      w1_b3: '日本語版の題字ロゴを制作',
+      w1_b4: '改行崩れ277箇所を修正',
+      w1_b5: '修正報告61件のうち45件を自分で発見（韓国語原文の誤記12件、フォントにない文字の置換など）',
+      w1_b6: 'エンディングクレジット「Localization Support」に日本語翻訳・英語翻訳として名前掲載',
+      w1_m1l: 'スクリプトファイル', w1_m2l: 'スクリプト行', w1_m3l: '用語集項目（4言語）', w1_m4l: '改行崩れの修正', w1_m5l: '自分で見つけた修正報告',
+      w1_cap_kr: '韓国語版ロゴ', w1_cap_jp: '日本語版ロゴ（制作担当）', w1_cap_credit: 'エンディングクレジット — Localization Support',
+
+      w3_kicker: '2025.07 · 個人制作 · Unity',
+      w3_title: '『Lance of Longinus』',
+      w3_role: '企画・Unity実装・デザイン（個人制作）',
+      w3_body: '磁石で鉄を引き寄せ、敵にぶつけて倒すトップビューのアクション。1人で制作。',
+      link_watch: '映像を見る',
+
+      w4_kicker: '2025.10 · チーム制作 · 展示',
+      w4_title: '『One Button Hero』',
+      w4_role: 'ゲームデザイン（全体）、ブース用プロモーション映像',
+      w4_body: 'Enterキーひとつだけで遊ぶゲーム。ゲームデザイン全体と、ブース用のプロモーション映像を担当しました。',
+      w4_cap: '展示ブースの様子',
+
+      w5_kicker: '進行中 · パブリッシャー紹介',
+      w5_title: '『絶対恋愛禁止区域』',
+      w5_body: 'パブリッシャーの紹介と橋渡しを担当しています。',
+
+      events_title: 'イベント現場',
+      events_intro: '2025年12月のBeaver Rocksから、インディーゲームイベントの現場で働いてきました。',
+      e1_place: 'ソウル · DDPアートホール',
+      e1_role: 'HYPER REALブース — 来場者案内、開発者インタビュー通訳',
+      e1_desc: 'ソウル・DDPで開かれたインディーゲームイベント。『SAEKO』ブースで来場者案内と開発者インタビュー通訳を担当。',
+      e2_place: '京都 · みやこめっせ',
+      e2_role: 'HYPER REALブース — 『SAEKO』ほか3タイトルの試遊案内、通訳、メディア対応、設営・撤収',
+      e2_desc: '京都・みやこめっせで開かれたBitSummit PUNCH。『SAEKO』ほか3タイトルの試遊案内、通訳、メディア対応、設営・撤収を担当しました。',
+      e3_place: '釜山 · BEXCO',
+      e3_role: 'HYPER REALブース運営（韓国語・日本語・英語）',
+      e3_desc: '『NAME OF THE WILL』（Zeitgeist Studio）のブース運営。デモのバグ2件を発生場所・操作・症状・回避方法つきで報告し、韓国語の紹介文3件を修正。韓国のパブリッシャーからの面談希望を会社へ伝え、TGSでのミーティングにつながりました。',
+      e4_place: '千葉 · 幕張メッセ',
+      e4_role: 'HYPER REALブース運営・通訳',
+      e4_desc: 'HYPER REALブースの運営と通訳。BICでつないだ韓国のパブリッシャーとのミーティングがここで開かれました。',
+      e5_place: '東京 · Tokyo Big Sight',
+      e5_role: '東6ホール案内スタッフ',
+      e5_desc: '夏のコミックマーケットC106で東6ホールの案内を担当。',
+      e6_date: '毎月', e6_place: '東京',
+      e6_role: '参加・交流',
+      e6_desc: '毎月Tokyo Indiesに参加し、海外の開発者と話しています。会ったチームには後から連絡します。',
+
+      gallery_title: '写真',
+      gallery_intro: 'イベント現場の写真です。タップで拡大します。',
+      g_bic: '釜山 · BEXCO · 2026.08.14–16',
+      g_tgs: '千葉 · 幕張メッセ · 2026.09.19',
+      g_bsp: '京都 · みやこめっせ · 2026.05.23–24',
+      g_br: 'ソウル · DDPアートホール · 2025.12.05–07',
+      g_works: '作品とパス', g_works_sub: 'クレジット・ロゴ・パス',
+      cap_bic_exterior: 'BEXCOの外観 — BIC 2026のバナー',
+      cap_bic_booth_open: '開場前のHYPER REALブース',
+      cap_bic_poster: '『NAME OF THE WILL』韓国語チラシ',
+      cap_bic_booth: 'ブース全景 — 試遊中の来場者',
+      cap_bic_demo: '試遊台と来場者',
+      cap_bic_visitors: 'ブースでゲームを体験する来場者',
+      cap_bic_staff: 'ブースに立つ本人',
+      cap_tgs_booth: 'HYPER REALブース全景',
+      cap_tgs_demo: '『SAEKO』・『SKY THE SCRAPER』試遊台',
+      cap_tgs_posters: '『DIGITAL EXORCIST』・『DOME-KING GARBAGE』展示',
+      cap_tgs_nameofwill: '『NAME OF THE WILL』試遊台',
+      cap_tgs_mask: 'ブースグッズの仮面を着けた本人',
+      cap_tgs_mask_full: 'HYPER REALのジャケットと仮面',
+      cap_bsp_booth: 'HYPER REALブース — 『SAEKO』ほか3タイトル',
+      cap_bsp_booth2: 'キャンペーン看板のあるブース全景',
+      cap_bsp_pass: 'BitSummitスポンサーパスとHYPER REALジャケット',
+      cap_br_entry: 'DDPアートホールA1入口のBeaver Rocksバナー',
+      cap_br_stage: 'Beaver Rocksのステージ',
+      cap_br_booth: '『SAEKO』ブース — モニターとバナー',
+      cap_br_booth_wide: '『SAEKO』ブース全景',
+      cap_br_pass: 'Beaver Rocks CREATORパス',
+      cap_w_obh: '『One Button Hero』展示ブース',
+      cap_w_tgspass: 'TGS 2026出展社パス（HYPER REAL）',
+      cap_w_credits: '『心臓にやばい』エンディングクレジット',
+      cap_w_logo_kr: '韓国語版タイトルロゴ',
+      cap_w_logo_jp: '日本語版タイトルロゴ（制作）',
+      lb_close: '閉じる', lb_prev: '前の写真', lb_next: '次の写真',
+
+      skills_title: 'できること',
+      sk_langs_h: '言語',
+      sk1: 'ゲームローカライズ（韓国語→日本語・英語）',
+      sk2: 'LQA・用語集・修正報告',
+      sk3: '現場通訳（韓国語・日本語・英語）',
+      sk4: 'ブース運営、メディア・パブリッシャー対応',
+      sk5: '韓国市場のメディア・配信者リサーチ、PR文面',
+      sk6: 'ゲーム企画、Unity実装',
+      sk7: 'インディーゲーム・ミーム・海外コミュニティ反応の分析',
+      sk_tools_h: 'ツール',
+      tool1_d: '個人制作の実装',
+      tool2_d: 'ストア・ビルド確認、クレジット点検',
+      tool3_d: '用語集・修正報告シート、文書・Drive',
+      tool4_d: '作業の整理と記録',
+      tool5_d: 'プロフィール運用、業界動向・コミュニティ反応の確認',
+
+      contact_title: '連絡先',
+      contact_lead: 'ご連絡はメールで。',
+      contact_x_l: 'X (Twitter)',
+      contact_yt_v: 'プロフィールを見る',
+      contact_loc_l: '拠点', contact_loc: '東京、日本',
+      footer_note: '© 2026 洪 準杓（Junpyo Hong）· 最終更新 2026年12月'
+    },
+
+    en: {
+      doc_title: 'Junpyo Hong — Portfolio',
+      aria_kr: 'Korean', aria_jp: 'Japanese', aria_en: 'English',
+      nav_about: 'About', nav_works: 'Works', nav_events: 'Field', nav_photos: 'Photos', nav_skills: 'Skills', nav_contact: 'Contact',
+
+      hero_name: 'Junpyo Hong',
+      hero_name_sub: '洪 準杓 · ホン・ジュンピョ',
+      hero_photo_alt: 'Junpyo Hong at the HYPER REAL booth, TGS 2026',
+      hero_photo_cap: 'TGS 2026 — HYPER REAL booth',
+      g_art: 'Drawings', g_art_sub: 'oil painting of a cat',
+      cap_cat: 'Oil painting of a cat',
+                  hero_roles: 'Game Promotion · PR · Translation · Interpretation',
+      hero_lead: 'I translate indie games and interpret at events, working in Korean, Japanese and English.',
+      stat1_l: 'Working languages (KR·JP·EN)',
+      stat2_l: 'Indie game events on the ground (2025–2026)',
+      stat3_l: 'Script lines translated and checked',
+      stat4_l: 'Script files handled',
+      about_title: 'About',
+      about_p1: 'I do indie game promotion and translation in Tokyo. I introduce games to people, connect developers with media, and translate Korean source text into Japanese and English.',
+      about_p2: 'I follow indie games, memes and overseas community reactions to choose wording. At events I run booths and interpret in Korean, Japanese and English.',
+      lang_kr_name: 'Korean', lang_kr_lv: 'Native',
+      lang_jp_name: 'Japanese',
+      lang_en_name: 'English', lang_en_lv: 'Business',
+
+      works_title: 'Works',
+      works_intro: 'Project details and samples of actual work can be shared on request.',
+      w1_kicker: 'Jan–Jul 2026 · Steam · Korean indie visual novel',
+      w1_title: 'Heartache You',
+      w1_sub: '心臓にやばい · 심장에 해로워',
+      w1_role: 'Korean→Japanese translation (full), Korean→English translation (joint), LQA, Japanese title logo',
+      w1_meta: 'Digital Cakeshop (Korea) · released on Steam 9 Oct 2026',
+      w1_b1: 'Translated 93 script files, about 5,000 lines',
+      w1_b2: 'Built a glossary of about 60 terms in four languages',
+      w1_b3: 'Made the Japanese title logo',
+      w1_b4: 'Fixed 277 broken Japanese line breaks',
+      w1_b5: '61 correction reports, 45 found by me (12 errors in the Korean source, characters missing from the font, etc.)',
+      w1_b6: 'Credited under “Localization Support” as Japanese and English translator',
+      w1_m1l: 'script files', w1_m2l: 'script lines', w1_m3l: 'glossary terms (4 languages)', w1_m4l: 'broken line breaks fixed', w1_m5l: 'corrections found by me',
+      w1_cap_kr: 'Korean logo', w1_cap_jp: 'Japanese logo (made by me)', w1_cap_credit: 'Ending credits — Localization Support',
+
+      w3_kicker: 'Jul 2025 · Solo project · Unity',
+      w3_title: 'Lance of Longinus',
+      w3_role: 'Planning, Unity implementation, design (solo)',
+      w3_body: 'A top-down action game where you pull metal with a magnet and knock enemies down. Solo project.',
+      link_watch: 'Watch the video',
+
+      w4_kicker: 'Oct 2025 · Team project · exhibited',
+      w4_title: 'One Button Hero',
+      w4_role: 'Game design (overall), booth promo video',
+      w4_body: 'A game played with a single Enter key. I did the overall game design and the silent booth promo video.',
+      w4_cap: 'Booth at the exhibition',
+
+      w5_kicker: 'Ongoing · Publisher introduction',
+      w5_title: '『絶対恋愛禁止区域』',
+      w5_body: 'I handle publisher introductions and connections.',
+
+      events_title: 'Events',
+      events_intro: 'Working indie game events on site since Beaver Rocks in December 2025.',
+      e1_place: 'Seoul · DDP Art Hall',
+      e1_role: 'HYPER REAL booth — visitor guidance, developer interview interpretation',
+      e1_desc: 'Indie game event at DDP, Seoul. Visitor guidance and developer interview interpretation at the SAEKO booth.',
+      e2_place: 'Kyoto · Miyako Messe',
+      e2_role: 'HYPER REAL booth — demo guidance for SAEKO and two other titles, interpretation, media handling, setup and teardown',
+      e2_desc: 'BitSummit PUNCH at Miyako Messe, Kyoto. Demo guidance for SAEKO and two other titles, interpretation, media handling, setup and teardown.',
+      e3_place: 'Busan · BEXCO',
+      e3_role: 'HYPER REAL booth operations (KR/JP/EN)',
+      e3_desc: 'Ran the NAME OF THE WILL (Zeitgeist Studio) booth. Reported two demo bugs with location, steps, symptom and workaround, fixed three Korean intro texts, and passed a Korean publisher’s meeting request to the company, which led to a meeting at TGS.',
+      e4_place: 'Chiba · Makuhari Messe',
+      e4_role: 'HYPER REAL booth operations & interpretation',
+      e4_desc: 'HYPER REAL booth operations and interpretation. The meeting with the Korean publisher introduced at BIC took place here.',
+      e5_place: 'Tokyo · Tokyo Big Sight',
+      e5_role: 'East Hall 6 guidance staff',
+      e5_desc: 'Guidance staff for East Hall 6 at summer Comic Market C106.',
+      e6_date: 'Monthly', e6_place: 'Tokyo',
+      e6_role: 'Attendee & networking',
+      e6_desc: 'I attend the monthly Tokyo Indies and talk with international developers, and follow up with the teams I meet.',
+
+      gallery_title: 'Photos',
+      gallery_intro: 'Photos from events. Tap to enlarge.',
+      g_bic: 'Busan · BEXCO · 14–16 Aug 2026',
+      g_tgs: 'Chiba · Makuhari Messe · 19 Sep 2026',
+      g_bsp: 'Kyoto · Miyako Messe · 23–24 May 2026',
+      g_br: 'Seoul · DDP Art Hall · 5–7 Dec 2025',
+      g_works: 'Works & passes', g_works_sub: 'credits · logos · passes',
+      cap_bic_exterior: 'BEXCO exterior with the BIC 2026 banner',
+      cap_bic_booth_open: 'HYPER REAL booth before opening',
+      cap_bic_poster: '“NAME OF THE WILL” Korean flyer',
+      cap_bic_booth: 'Booth overview with visitors playing',
+      cap_bic_demo: 'Demo stations and visitors',
+      cap_bic_visitors: 'Visitors trying the game at the booth',
+      cap_bic_staff: 'At the booth',
+      cap_tgs_booth: 'HYPER REAL booth, full view',
+      cap_tgs_demo: 'SAEKO and SKY THE SCRAPER demo stations',
+      cap_tgs_posters: 'DIGITAL EXORCIST and DOME-KING GARBAGE display',
+      cap_tgs_nameofwill: 'NAME OF THE WILL demo station',
+      cap_tgs_mask: 'Wearing the booth’s mask',
+      cap_tgs_mask_full: 'HYPER REAL jacket and mask',
+      cap_bsp_booth: 'HYPER REAL booth with SAEKO and two other titles',
+      cap_bsp_booth2: 'Booth view with the campaign sign',
+      cap_bsp_pass: 'BitSummit sponsor pass and HYPER REAL jacket',
+      cap_br_entry: 'Beaver Rocks banner at DDP Art Hall A1 entrance',
+      cap_br_stage: 'Beaver Rocks stage',
+      cap_br_booth: 'SAEKO booth with monitors and banner',
+      cap_br_booth_wide: 'SAEKO booth, wide view',
+      cap_br_pass: 'Beaver Rocks creator pass',
+      cap_w_obh: 'One Button Hero exhibition booth',
+      cap_w_tgspass: 'TGS 2026 exhibitor pass (HYPER REAL)',
+      cap_w_credits: 'Heartache You ending credits',
+      cap_w_logo_kr: 'Korean title logo',
+      cap_w_logo_jp: 'Japanese title logo (made by me)',
+      lb_close: 'Close', lb_prev: 'Previous photo', lb_next: 'Next photo',
+
+      skills_title: 'What I Can Do',
+      sk_langs_h: 'Languages',
+      sk1: 'Game localization (Korean → Japanese / English)',
+      sk2: 'LQA, glossaries, correction reports',
+      sk3: 'On-site interpretation (Korean / Japanese / English)',
+      sk4: 'Booth operations, media and publisher liaison',
+      sk5: 'Korean market media and streamer research, PR copy',
+      sk6: 'Game design, Unity implementation',
+      sk7: 'Indie games, memes and overseas community reaction',
+      sk_tools_h: 'Tools',
+      tool1_d: 'building solo projects',
+      tool2_d: 'store and build checks, credit review',
+      tool3_d: 'glossary and report sheets, docs and Drive',
+      tool4_d: 'notes and work records',
+      tool5_d: 'profile management, tracking industry news and community reaction',
+
+      contact_title: 'Contact',
+      contact_lead: 'Email.',
+      contact_x_l: 'X (Twitter)',
+      contact_yt_v: 'View profile',
+      contact_loc_l: 'Location', contact_loc: 'Tokyo, Japan',
+      footer_note: '© 2026 Junpyo Hong · Last updated December 2026'
+    }
+  };
+
+  var LANG_KEY = 'portfolio_lang';
+  var lang = 'kr';
+  try {
+    var saved = localStorage.getItem(LANG_KEY);
+    if (saved === 'kr' || saved === 'jp' || saved === 'en') lang = saved;
+  } catch (e) {}
+
+  var langButtons = Array.prototype.slice.call(document.querySelectorAll('.langs button[data-lang]'));
+
+  function t(key) {
+    return (I18N[lang] && I18N[lang][key] != null) ? I18N[lang][key] : '';
+  }
+
+  function applyLang(next, persist) {
+    lang = next;
+    document.documentElement.lang = lang === 'kr' ? 'ko' : (lang === 'jp' ? 'ja' : 'en');
+    document.title = t('doc_title');
+    var nodes = document.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      var v = I18N[lang][el.getAttribute('data-i18n')];
+      if (v != null) el.textContent = v;
+    }
+    var altNodes = document.querySelectorAll('[data-i18n-alt]');
+    for (var j = 0; j < altNodes.length; j++) {
+      var a = altNodes[j];
+      var av = I18N[lang][a.getAttribute('data-i18n-alt')];
+      if (av != null) a.setAttribute('alt', av);
+    }
+    var ariaNodes = document.querySelectorAll('[data-i18n-aria]');
+    for (var k = 0; k < ariaNodes.length; k++) {
+      var r = ariaNodes[k];
+      var rv = I18N[lang][r.getAttribute('data-i18n-aria')];
+      if (rv != null) r.setAttribute('aria-label', rv);
+    }
+    langButtons.forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false');
+    });
+    // gallery thumbnails: alt text follows the caption
+    var shotNodes = document.querySelectorAll('.shot');
+    for (var s = 0; s < shotNodes.length; s++) {
+      var img = shotNodes[s].querySelector('img');
+      if (img) img.setAttribute('alt', t(shotNodes[s].getAttribute('data-cap')));
+    }
+    if (cur >= 0) renderLightbox();
+    if (persist) {
+      try { localStorage.setItem(LANG_KEY, lang); } catch (e2) {}
+    }
+  }
+
+  langButtons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      applyLang(b.getAttribute('data-lang'), true);
+    });
+  });
+
+  /* ── lightbox ── */
+  var shots = Array.prototype.slice.call(document.querySelectorAll('.shot'));
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lbImg');
+  var lbCap = document.getElementById('lbCap');
+  var lbCount = document.getElementById('lbCount');
+  var lbClose = document.getElementById('lbClose');
+  var lbPrev = document.getElementById('lbPrev');
+  var lbNext = document.getElementById('lbNext');
+  var cur = -1;
+  var lastFocus = null;
+
+  function renderLightbox() {
+    if (cur < 0) return;
+    var b = shots[cur];
+    lbImg.src = b.getAttribute('data-full');
+    lbCap.textContent = t(b.getAttribute('data-cap'));
+    lbImg.alt = t(b.getAttribute('data-cap'));
+    lbCount.textContent = (cur + 1) + ' / ' + shots.length;
+  }
+
+  function openLightbox(i) {
+    cur = (i + shots.length) % shots.length;
+    lastFocus = document.activeElement;
+    renderLightbox();
+    lb.hidden = false;
+    document.body.classList.add('lb-open');
+    lbClose.focus();
+  }
+
+  function closeLightbox() {
+    lb.hidden = true;
+    document.body.classList.remove('lb-open');
+    lbImg.src = '';
+    cur = -1;
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  function step(d) {
+    if (cur < 0) return;
+    var next = (cur + d + shots.length) % shots.length;
+    cur = next;
+    renderLightbox();
+  }
+
+  shots.forEach(function (b, idx) {
+    b.addEventListener('click', function () { openLightbox(idx); });
+  });
+  lbClose.addEventListener('click', closeLightbox);
+  lbPrev.addEventListener('click', function () { step(-1); });
+  lbNext.addEventListener('click', function () { step(1); });
+  lb.addEventListener('click', function (ev) {
+    if (ev.target === lb || ev.target.classList.contains('lb-stage')) closeLightbox();
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (lb.hidden) return;
+    if (ev.key === 'Escape') closeLightbox();
+    else if (ev.key === 'ArrowLeft') step(-1);
+    else if (ev.key === 'ArrowRight') step(1);
+  });
+
+  var touchX = null;
+  lb.addEventListener('touchstart', function (ev) {
+    if (ev.touches && ev.touches.length === 1) touchX = ev.touches[0].clientX;
+  }, { passive: true });
+  lb.addEventListener('touchend', function (ev) {
+    if (touchX === null) return;
+    var endX = (ev.changedTouches && ev.changedTouches[0]) ? ev.changedTouches[0].clientX : touchX;
+    var dx = endX - touchX;
+    touchX = null;
+    if (Math.abs(dx) > 48) step(dx < 0 ? 1 : -1);
+  }, { passive: true });
+
+  applyLang(lang, false);
+})();
+</script>
+</body>
+</html>
