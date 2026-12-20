@@ -3,310 +3,160 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1d2820">
-<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#faf9f7">
 <title>홍준표 포트폴리오</title>
 <style>
-/*
-  This page could be three things:
-  1. A gallery wall in a small atelier — deep olive plaster, an oil portrait of a tortoiseshell cat hung in an ochre frame, cream wall labels.
-  2. A convention booth after hours — black panels, monitor glow, lanyards on a table.
-  3. A translator's glossary notebook — cream paper, red-pen marks, sticky tabs.
-
-  What fits this request and no other: the gallery wall. His profile identity everywhere is one oil painting of a cat, and his work is a set of titles, roles and years hung like pieces in a show. The ground is the painting's own deep olive green (#1d2820); the type is warm cream (#f1ead8); the frame and marks are ochre gold (#dca94a) with a touch of the heart-pink (#e98b9c) from the logo.
-
-  Everything sits on that wall the way a show does: the painting hangs in a frame with a placard under it; each work hangs as a framed piece with a wall label (title, role, year); field photos are pinned in rows with museum-label captions; one reading font (Pretendard) and one display font (Hahmlet).
-*/
-
-:root{
-  --ground:#1d2820;
-  --ground-deep:#151e18;
-  --panel:#243128;
-  --panel-2:#2a3930;
-  --cream:#f1ead8;
-  --cream-2:#cfd1bd;
-  --cream-3:#a5ad99;
-  --line:rgba(241,234,216,.16);
-  --line-strong:rgba(220,169,74,.5);
-  --ochre:#dca94a;
-  --ochre-deep:#a9792a;
-  --pink:#e98b9c;
-  --frame:#10160f;
-  --display:"Hahmlet","Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",Georgia,"Times New Roman",serif;
-  --read:"Pretendard","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-  --pad:20px;
-  --radius:3px;
-}
-
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:108px;-webkit-text-size-adjust:100%}
+:root{
+  --bg:#faf9f7;
+  --bg-2:#f1f0ec;
+  --ink:#1c1c1a;
+  --ink-2:#4c4c48;
+  --ink-3:#807e77;
+  --line:#e3e1da;
+  --line-strong:#c9c6bc;
+}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
 body{
-  margin:0;
-  min-height:100vh;
-  color:var(--cream);
-  font-family:var(--read);
-  font-size:16px;
-  line-height:1.72;
-  background:
-    radial-gradient(1100px 620px at 88% -8%, rgba(220,169,74,.11), transparent 62%),
-    radial-gradient(900px 560px at -12% 26%, rgba(116,152,120,.13), transparent 60%),
-    radial-gradient(760px 520px at 108% 78%, rgba(233,139,156,.07), transparent 62%),
-    var(--ground);
-  background-attachment:fixed;
-  overflow-x:hidden;
-  padding-bottom:env(safe-area-inset-bottom);
-  -webkit-font-smoothing:antialiased;
+  margin:0;min-height:100vh;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans KR","Segoe UI",sans-serif;
+  font-size:16px;line-height:1.75;overflow-x:hidden;
+  padding-bottom:env(safe-area-inset-bottom);-webkit-font-smoothing:antialiased;
 }
-/* painted-canvas grain over the wall */
-body::before{
-  content:"";
-  position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.85  0 0 0 0 0.8  0 0 0 0 0.68  0 0 0 0.055 0'/></filter><rect width='180' height='180' filter='url(%23n)'/></svg>");
-}
-body>*{position:relative;z-index:1}
 img{max-width:100%;display:block}
-a{color:var(--ochre);text-decoration:none}
-a:hover{text-decoration:underline}
-h1,h2,h3,h4{font-family:var(--display);font-weight:600;line-height:1.25;margin:0;letter-spacing:.005em}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:3px}
+a:hover{text-decoration-color:currentColor}
+h1,h2,h3,h4{margin:0;font-weight:700;line-height:1.35;letter-spacing:0}
 p{margin:0}
 ul{margin:0;padding:0;list-style:none}
 figure{margin:0}
-button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:2px solid var(--ochre);outline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.wrap{width:min(780px,calc(100% - 40px));margin-inline:auto}
 
-.wrap{width:min(1120px, calc(100% - 36px));margin-inline:auto}
-
-/* ── top bar ─────────────────────────────── */
-.topbar{
-  position:sticky;top:0;z-index:50;
-  background:rgba(21,30,24,.92);
-  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
-  border-bottom:1px solid var(--line);
-  padding-top:env(safe-area-inset-top);
-}
-.topbar-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px}
-.brand{font-family:var(--display);font-size:1.02rem;letter-spacing:.02em;color:var(--cream);white-space:nowrap}
-.brand span{color:var(--ochre);margin:0 .35em}
-.langs{display:flex;gap:4px;background:rgba(241,234,216,.07);border:1px solid var(--line);border-radius:999px;padding:3px}
-.langs button{
-  min-width:48px;min-height:44px;padding:0 10px;border:0;border-radius:999px;background:transparent;
-  color:var(--cream-2);font-weight:700;font-size:.86rem;letter-spacing:.06em;
-  transition:background .15s ease,color .15s ease,transform .1s ease;
-}
-.langs button:active{transform:scale(.96)}
-.langs button[aria-pressed="true"]{background:var(--ochre);color:#1a2118}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(250,249,247,.96);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.topbar-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px}
+.brand{font-size:.92rem;font-weight:600;color:var(--ink);white-space:nowrap}
+.brand span{color:var(--ink-3);margin:0 .3em}
+.langs{display:flex;gap:2px}
+.langs button{min-width:40px;min-height:44px;color:var(--ink-3);font-size:.84rem;font-weight:500}
+.langs button[aria-pressed="true"]{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:4px}
 .navrow{border-top:1px solid var(--line);overflow-x:auto;min-width:0;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .navrow::-webkit-scrollbar{display:none}
-.navrow ul{display:flex;gap:4px;width:max-content;padding:2px 0}
-.navrow a{
-  display:inline-flex;align-items:center;min-height:44px;padding:0 12px;white-space:nowrap;
-  color:var(--cream-2);font-size:.85rem;letter-spacing:.02em;text-decoration:none;border-radius:999px;
-}
-.navrow a:hover{color:var(--cream);background:rgba(241,234,216,.07);text-decoration:none}
-@media(min-width:960px){
-  .navrow a{padding:0 14px;min-height:44px}
-}
-@media(max-width:380px){
-  .brand{font-size:.9rem}
-  .langs button{min-width:44px;padding:0 8px}
-}
+.navrow ul{display:flex;gap:18px;width:max-content;padding:0}
+.navrow a{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap;color:var(--ink-2);font-size:.88rem;text-decoration:none}
+.navrow a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
 
-/* ── section scaffolding ─────────────────── */
-.section{padding:58px 0 8px}
-.section + .section{margin-top:34px;border-top:1px solid var(--line)}
-.sec-head{display:flex;flex-direction:column;gap:10px;margin-bottom:28px}
-.sec-head h2{font-size:clamp(1.55rem,4.6vw,2.05rem)}
-.sec-head h2::after{content:"";display:block;width:54px;height:2px;background:var(--ochre);margin-top:12px;border-radius:2px}
-.sec-intro{max-width:62ch;color:var(--cream-2);font-size:.98rem}
-
-/* ── hero ────────────────────────────────── */
-.hero{padding:34px 0 20px}
-.hero-grid{display:grid;gap:28px;align-items:center}
-@media(min-width:900px){
-  .hero-grid{grid-template-columns:minmax(280px,380px) minmax(0,1fr);gap:56px}
-}
-.painting{margin-inline:auto;width:min(320px,78vw)}
-.painting-frame{
-  padding:11px;border-radius:2px;
-  background:linear-gradient(135deg,#b88a3a 0%,#7c5c22 32%,#d9ad58 58%,#8c682a 82%,#b88a3a 100%);
-  box-shadow:0 30px 60px -24px rgba(0,0,0,.85), 0 0 0 1px rgba(0,0,0,.45), inset 0 0 0 2px rgba(255,244,214,.18);
-}
-.painting-frame img{width:100%;aspect-ratio:1;object-fit:cover;border:5px solid #efe6cf;background:#efe6cf}
-.placard{
-  margin-top:14px;padding:10px 14px;background:#efe6cf;color:#22291f;border-radius:1px;
-  box-shadow:0 10px 24px -14px rgba(0,0,0,.7);
-  font-family:var(--display);font-size:.84rem;line-height:1.45;
-}
-.placard b{display:block;font-size:.95rem}
+.hero{padding:32px 0 6px}
+.hero-grid{display:grid;gap:22px;align-items:start}
+@media(min-width:720px){.hero-grid{grid-template-columns:200px minmax(0,1fr);gap:36px}}
+.hero-photo{width:100%;max-width:200px}
+.hero-photo img{width:100%;aspect-ratio:1;object-fit:cover;background:var(--bg-2)}
+.hero-photo figcaption{margin-top:6px;font-size:.76rem;color:var(--ink-3);line-height:1.5}
 .hero-text{min-width:0}
-.hero-name{font-family:var(--display);font-size:clamp(2.7rem,10vw,4.4rem);line-height:1.02;letter-spacing:.01em;color:var(--cream)}
-.hero-name-sub{font-family:var(--display);font-size:clamp(1rem,3.2vw,1.32rem);color:var(--ochre);margin-top:8px;letter-spacing:.04em}
-.hero-roles{margin-top:16px;font-size:.9rem;letter-spacing:.08em;text-transform:uppercase;color:var(--cream-2)}
-.hero-lead{margin-top:14px;max-width:46ch;font-size:clamp(1rem,2.8vw,1.12rem);color:var(--cream);line-height:1.75}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:26px}
-@media(min-width:700px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.stat{
-  padding:14px 14px 12px;border:1px solid var(--line);border-radius:var(--radius);
-  background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(0,0,0,.08));
-  min-width:0;
-}
-.stat .n{font-family:var(--display);font-size:clamp(1.5rem,5vw,1.95rem);color:var(--ochre);line-height:1.1;white-space:nowrap}
-.stat .l{margin-top:6px;font-size:.78rem;line-height:1.45;color:var(--cream-2)}
+.hero-name{font-size:clamp(1.9rem,7vw,2.4rem);line-height:1.15}
+.hero-name-sub{margin-top:6px;font-size:.95rem;color:var(--ink-3)}
+.hero-roles{margin-top:14px;font-size:.9rem;color:var(--ink-2)}
+.hero-lead{margin-top:12px;max-width:48ch;font-size:1rem;color:var(--ink)}
+.stats{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
+.stat{display:flex;align-items:baseline;gap:6px;min-width:0}
+.stat .n{font-weight:700;font-size:.95rem;color:var(--ink);white-space:nowrap}
+.stat .l{font-size:.82rem;color:var(--ink-3)}
 
-.banner{margin-top:30px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--frame)}
-.banner img{width:100%;aspect-ratio:4/1;object-fit:cover}
-.banner figcaption{padding:9px 14px;font-size:.8rem;color:var(--cream-3);border-top:1px solid var(--line);letter-spacing:.02em}
+.section{padding:44px 0 6px;border-top:1px solid var(--line);margin-top:44px}
+.sec-head{margin-bottom:22px}
+.sec-head h2{font-size:1.3rem}
+.sec-intro{margin-top:8px;max-width:62ch;color:var(--ink-2);font-size:.95rem}
 
-/* ── about ───────────────────────────────── */
-.about-grid{display:grid;gap:22px}
-@media(min-width:880px){.about-grid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:40px;align-items:start}}
-.about-copy p + p{margin-top:14px}
-.about-copy p{color:var(--cream);font-size:1.01rem;line-height:1.85}
-.plaque{border:1px solid var(--line);border-radius:var(--radius);padding:20px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(0,0,0,.08))}
-.plaque h3{font-size:1.08rem;margin-bottom:14px}
-.lang-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px dashed var(--line)}
-.lang-row:last-of-type{border-bottom:0}
-.lang-row .lang{font-family:var(--display);font-size:1.18rem}
-.lang-row .lvl{font-size:.84rem;color:var(--ochre);letter-spacing:.04em;text-align:right}
-.plaque .note{margin-top:8px;font-size:.84rem;color:var(--cream-3);line-height:1.65}
-h3.sub{font-size:1.2rem;margin:36px 0 16px}
-.ws-grid{display:grid;gap:12px;grid-template-columns:1fr}
+.about-grid{display:grid;gap:24px}
+@media(min-width:760px){.about-grid{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:36px;align-items:start}}
+.about-copy p{color:var(--ink);font-size:.98rem;line-height:1.85}
+.about-copy p + p{margin-top:12px}
+.plaque{border-top:1px solid var(--line);padding-top:14px}
+.plaque h3{font-size:.95rem;margin-bottom:6px}
+.lang-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:6px 0;font-size:.9rem}
+.lang-row .lang{color:var(--ink)}
+.lang-row .lvl{color:var(--ink-3);font-size:.84rem;text-align:right}
+.plaque .note{margin-top:8px;font-size:.82rem;color:var(--ink-3);line-height:1.6}
+h3.sub{font-size:1rem;margin:30px 0 8px}
+.ws-grid{display:grid;gap:16px 24px;grid-template-columns:1fr}
 @media(min-width:640px){.ws-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(min-width:1000px){.ws-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.ws{padding:18px;border:1px solid var(--line);border-radius:var(--radius);background:rgba(255,255,255,.022);min-width:0}
-.ws h4{font-size:1.02rem;color:var(--cream);margin-bottom:8px}
-.ws p{font-size:.9rem;color:var(--cream-2);line-height:1.7}
+.ws{padding-top:10px;border-top:1px solid var(--line);min-width:0}
+.ws h4{font-size:.94rem;margin-bottom:4px}
+.ws p{font-size:.88rem;color:var(--ink-2);line-height:1.7}
 
-/* ── works ───────────────────────────────── */
-.work{border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(180deg,rgba(255,255,255,.032),rgba(0,0,0,.09));padding:22px;min-width:0}
-@media(min-width:700px){.work{padding:30px}}
-.work + .work{margin-top:16px}
-.work-kicker{font-size:.8rem;letter-spacing:.08em;color:var(--ochre);text-transform:uppercase}
-.work-title{font-size:clamp(1.35rem,4.4vw,1.8rem);margin-top:8px}
-.work-sub{font-family:var(--display);font-size:.95rem;color:var(--cream-3);margin-top:4px}
-.work-role{margin-top:12px;font-size:.94rem;color:var(--cream);max-width:70ch}
-.work-meta{margin-top:4px;font-size:.84rem;color:var(--cream-3)}
-.work-body{margin-top:14px;display:grid;gap:8px;max-width:74ch;color:var(--cream-2);font-size:.95rem;line-height:1.75}
-.work-body li{position:relative;padding-left:18px;font-size:.94rem;color:var(--cream-2);line-height:1.72}
-.work-body li::before{content:"";position:absolute;left:2px;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--ochre)}
-.w-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:18px}
-@media(min-width:760px){.w-metrics{grid-template-columns:repeat(5,minmax(0,1fr))}}
-.w-metric{border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;min-width:0;background:rgba(0,0,0,.14)}
-.w-metric .n{font-family:var(--display);font-size:1.32rem;color:var(--ochre);line-height:1.15;white-space:nowrap}
-.w-metric .l{font-size:.72rem;color:var(--cream-3);line-height:1.4;margin-top:4px}
-.framed{
-  background:var(--frame);border:1px solid var(--line);border-radius:var(--radius);padding:8px;min-width:0;
-}
-.framed img{width:100%;height:auto;display:block;border:1px solid rgba(241,234,216,.1)}
-.framed figcaption{padding:8px 4px 2px;font-size:.76rem;color:var(--cream-3);line-height:1.4}
-.work-media{display:grid;gap:10px;margin-top:20px;grid-template-columns:1fr}
+.work{border-top:1px solid var(--line);padding:26px 0 6px;min-width:0}
+.work-kicker{font-size:.8rem;color:var(--ink-3)}
+.work-title{font-size:1.3rem;margin-top:4px}
+.work-sub{font-size:.88rem;color:var(--ink-3);margin-top:2px}
+.work-role{margin-top:8px;font-size:.93rem;color:var(--ink);max-width:70ch}
+.work-meta{margin-top:2px;font-size:.83rem;color:var(--ink-3)}
+.work-body{margin-top:10px;display:grid;gap:4px;max-width:72ch;color:var(--ink-2);font-size:.93rem;line-height:1.75}
+.work-body li{position:relative;padding-left:14px;font-size:.91rem;color:var(--ink-2);line-height:1.72}
+.work-body li::before{content:"-";position:absolute;left:0;top:0;color:var(--ink-3)}
+.w-metrics{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}
+.w-metric{display:flex;align-items:baseline;gap:6px;min-width:0}
+.w-metric .n{font-weight:700;font-size:.92rem;color:var(--ink);white-space:nowrap}
+.w-metric .l{font-size:.78rem;color:var(--ink-3);line-height:1.4}
+.framed img{width:100%;height:auto;display:block;background:var(--bg-2)}
+.framed figcaption{padding:4px 0 0;font-size:.76rem;color:var(--ink-3);line-height:1.4}
+.work-media{display:grid;gap:12px;margin-top:16px;grid-template-columns:1fr}
 @media(min-width:640px){.work-media.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:640px){.work-media.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.work-grid{display:grid;gap:16px;margin-top:16px}
-@media(min-width:860px){.work-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.work-grid .work + .work{margin-top:0}
-.work-link{display:inline-flex;align-items:center;gap:6px;margin-top:16px;min-height:44px;padding:0 2px;font-size:.9rem;font-weight:600;color:var(--ochre)}
-.work-link:hover{text-decoration:underline}
-.work-link::after{content:"↗";font-size:.9em}
+.work-link{display:inline-block;margin-top:12px;font-size:.9rem;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 
-/* ── events ──────────────────────────────── */
-.timeline{position:relative;margin-top:8px}
-.timeline li{position:relative;display:grid;gap:6px 24px;padding:20px 0 20px 22px;border-left:1px solid var(--line-strong)}
-.timeline li:first-child{padding-top:6px}
-.timeline li:last-child{padding-bottom:6px}
-.timeline li::before{content:"";position:absolute;left:-5px;top:30px;width:9px;height:9px;border-radius:50%;background:var(--ochre);box-shadow:0 0 0 4px var(--ground)}
-.timeline li:first-child::before{top:16px}
-@media(min-width:780px){
-  .timeline li{grid-template-columns:150px minmax(0,1fr);padding-left:26px}
-}
-.e-date{font-family:var(--display);color:var(--ochre);font-size:1.02rem;letter-spacing:.02em;line-height:1.4}
-.e-place{font-size:.78rem;color:var(--cream-3);letter-spacing:.04em;margin-top:2px}
-.e-title{font-family:var(--display);font-size:1.2rem;color:var(--cream)}
-.e-role{margin-top:4px;font-size:.86rem;color:var(--ochre);letter-spacing:.01em}
-.e-desc{margin-top:8px;font-size:.93rem;color:var(--cream-2);max-width:72ch;line-height:1.75}
+.timeline{margin-top:4px}
+.timeline li{display:grid;gap:2px 24px;padding:16px 0;border-top:1px solid var(--line)}
+.timeline li:first-child{border-top:0;padding-top:0}
+@media(min-width:680px){.timeline li{grid-template-columns:170px minmax(0,1fr)}}
+.e-date{font-size:.86rem;color:var(--ink-3)}
+.e-place{font-size:.8rem;color:var(--ink-3)}
+.e-title{font-size:1rem;color:var(--ink)}
+.e-role{margin-top:2px;font-size:.85rem;color:var(--ink-2)}
+.e-desc{margin-top:4px;font-size:.9rem;color:var(--ink-2);max-width:72ch;line-height:1.75}
 
-/* ── gallery ─────────────────────────────── */
-.gal-group{margin-top:26px}
-.gal-group h3{font-size:1.08rem;margin-bottom:12px;color:var(--cream);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.gal-group h3 small{font-family:var(--read);font-weight:400;font-size:.78rem;color:var(--cream-3);letter-spacing:.03em}
-.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px}
-@media(min-width:700px){.shots{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}}
-.shot{
-  display:flex;flex-direction:column;gap:0;padding:0;border:1px solid var(--line);border-radius:var(--radius);
-  background:var(--frame);overflow:hidden;text-align:left;min-width:0;
-  transition:transform .15s ease,border-color .15s ease;
-}
-.shot:active{transform:scale(.985)}
-.shot:hover{border-color:var(--line-strong)}
-.shot .ph{display:block;aspect-ratio:1/1;width:100%;overflow:hidden;background:#0c110d}
-.shot img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
-.shot:hover img{transform:scale(1.03)}
-.shot .cap{display:block;padding:8px 9px 9px;font-size:.74rem;line-height:1.4;color:var(--cream-2);background:rgba(0,0,0,.25)}
+.gal-group{margin-top:28px}
+.gal-group h3{font-size:.98rem;margin-bottom:8px;color:var(--ink);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.gal-group h3 small{font-weight:400;font-size:.78rem;color:var(--ink-3)}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+@media(min-width:700px){.shots{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}}
+.shot{display:flex;flex-direction:column;text-align:left;min-width:0}
+.shot .ph{display:block;aspect-ratio:1/1;width:100%;overflow:hidden;background:var(--bg-2)}
+.shot img{width:100%;height:100%;object-fit:cover}
+.shot .cap{display:block;padding:4px 0 0;font-size:.72rem;line-height:1.4;color:var(--ink-3)}
 
-/* ── skills ──────────────────────────────── */
-.skills-grid{display:grid;gap:22px}
-@media(min-width:860px){.skills-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:start}}
-.sk-list li{position:relative;padding:10px 0 10px 20px;border-bottom:1px dashed var(--line);font-size:.95rem;color:var(--cream)}
-.sk-list li:last-child{border-bottom:0}
-.sk-list li::before{content:"";position:absolute;left:2px;top:1.08em;width:7px;height:7px;border-radius:50%;border:1.5px solid var(--ochre)}
-.tool-row{display:grid;grid-template-columns:minmax(96px,auto) minmax(0,1fr);gap:4px 14px;padding:11px 0;border-bottom:1px dashed var(--line)}
-.tool-row:last-child{border-bottom:0}
-.tool-row .tn{font-family:var(--display);font-size:.98rem;color:var(--cream)}
-.tool-row .td{font-size:.85rem;color:var(--cream-3);line-height:1.55}
+.skills-grid{display:grid;gap:24px}
+@media(min-width:760px){.skills-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px;align-items:start}}
+.sk-list li{padding:6px 0;border-top:1px solid var(--line);font-size:.92rem;color:var(--ink)}
+.sk-list li:first-child{border-top:0}
+.tool-row{display:grid;grid-template-columns:minmax(96px,auto) minmax(0,1fr);gap:2px 14px;padding:6px 0;font-size:.88rem}
+.tool-row .tn{color:var(--ink);font-weight:600}
+.tool-row .td{color:var(--ink-3);font-size:.84rem;line-height:1.55}
 
-/* ── contact ─────────────────────────────── */
-.contact-lead{color:var(--cream-2);max-width:60ch;font-size:1rem}
-.mail-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px}
-.mail{
-  display:inline-block;font-family:var(--display);font-size:clamp(1.15rem,4.4vw,1.65rem);color:var(--cream);
-  border-bottom:1px solid var(--ochre);padding-bottom:2px;word-break:break-all;
-  -webkit-user-select:text;user-select:text;
-}
-.channels{display:grid;gap:10px;margin-top:26px;grid-template-columns:1fr}
-@media(min-width:760px){.channels{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}}
-.channel{
-  display:flex;flex-direction:column;gap:4px;padding:16px 18px;border:1px solid var(--line);border-radius:var(--radius);
-  background:rgba(255,255,255,.022);min-width:0;color:var(--cream);text-decoration:none;min-height:44px;
-  transition:border-color .15s ease,background .15s ease;
-}
-a.channel:hover{border-color:var(--line-strong);background:rgba(220,169,74,.07);text-decoration:none}
-.channel .cl{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--cream-3)}
-.channel .cv{font-family:var(--display);font-size:1.02rem;color:var(--cream);word-break:break-word}
-.channel .cv .arrow{color:var(--ochre);margin-left:4px}
+.contact-lead{color:var(--ink-2);max-width:60ch;font-size:.95rem}
+.mail-row{margin-top:12px}
+.mail{display:inline-block;font-size:clamp(1.05rem,4vw,1.3rem);font-weight:700;color:var(--ink);word-break:break-all;-webkit-user-select:text;user-select:text}
+.channels{display:grid;gap:0;margin-top:20px;border-top:1px solid var(--line)}
+.channel{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;min-height:44px}
+.channel .cl{font-size:.84rem;color:var(--ink-3)}
+.channel .cv{font-size:.9rem;color:var(--ink)}
+a.channel:hover .cv{text-decoration:underline;text-underline-offset:3px}
 
-/* ── footer ──────────────────────────────── */
-footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 calc(34px + env(safe-area-inset-bottom))}
-footer p{font-size:.78rem;color:var(--cream-3);letter-spacing:.02em}
+footer{margin-top:56px;border-top:1px solid var(--line);padding:18px 0 calc(28px + env(safe-area-inset-bottom))}
+footer p{font-size:.76rem;color:var(--ink-3)}
 
-/* ── lightbox ────────────────────────────── */
-.lightbox{
-  position:fixed;inset:0;z-index:120;display:flex;flex-direction:column;
-  background:rgba(9,13,10,.96);
-  padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
-}
+.lightbox{position:fixed;inset:0;z-index:120;display:flex;flex-direction:column;background:#111;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 .lightbox[hidden]{display:none}
-.lb-top{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;gap:10px}
-.lb-count{font-family:var(--display);font-size:.9rem;color:var(--cream-2);letter-spacing:.06em}
-.lb-close{
-  min-width:48px;min-height:48px;border-radius:999px;border:1px solid var(--line);background:rgba(241,234,216,.08);
-  color:var(--cream);font-size:1.35rem;line-height:1;display:inline-flex;align-items:center;justify-content:center;
-}
-.lb-close:active{transform:scale(.95)}
-.lb-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:4px 12px;gap:8px}
-.lb-img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border:1px solid rgba(241,234,216,.14);background:#0c110d}
-.lb-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px 16px}
-.lb-arrow{
-  min-width:52px;min-height:48px;border-radius:999px;border:1px solid var(--line);background:rgba(241,234,216,.08);color:var(--cream);
-  font-size:1.25rem;display:inline-flex;align-items:center;justify-content:center;flex:none;
-}
-.lb-arrow:active{transform:scale(.95)}
-.lb-cap{flex:1;text-align:center;font-size:.86rem;color:var(--cream-2);line-height:1.45;padding:0 4px}
+.lb-top{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;gap:10px}
+.lb-count{font-size:.85rem;color:#ccc}
+.lb-close{min-width:44px;min-height:44px;color:#fff;font-size:1.3rem;display:inline-flex;align-items:center;justify-content:center}
+.lb-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:4px 8px;gap:8px}
+.lb-img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.lb-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px 14px}
+.lb-arrow{min-width:48px;min-height:44px;color:#fff;font-size:1.3rem;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.lb-cap{flex:1;text-align:center;font-size:.84rem;color:#ddd;line-height:1.45;padding:0 4px}
 body.lb-open{overflow:hidden}
-
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *{transition:none !important}
-}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none !important}}
 </style>
 </head>
 <body>
@@ -338,12 +188,10 @@ body.lb-open{overflow:hidden}
   <!-- ══ HERO ══════════════════════════════ -->
   <section class="hero wrap" aria-label="Profile">
     <div class="hero-grid">
-      <div class="painting">
-        <div class="painting-frame">
-          <img src="assets/profile_cat.jpg" width="900" height="900" alt="Profile — oil painting of a cat" data-i18n-alt="hero_placard">
-        </div>
-        <p class="placard"><b data-i18n="hero_placard_name">홍준표 — 고양이 유화</b><span data-i18n="hero_placard">프로필 이미지 · 유화</span></p>
-      </div>
+      <figure class="hero-photo">
+        <img src="assets/profile_event.jpg" width="800" height="800" alt="홍준표 — BIC 2026 HYPER REAL 부스" data-i18n-alt="hero_photo_alt">
+        <figcaption data-i18n="hero_photo_cap">BIC 2026 — HYPER REAL 부스</figcaption>
+      </figure>
       <div class="hero-text">
         <h1 class="hero-name" data-i18n="hero_name">홍준표</h1>
         <p class="hero-name-sub" data-i18n="hero_name_sub">洪 準杓 · Junpyo Hong</p>
@@ -357,10 +205,6 @@ body.lb-open{overflow:hidden}
         </div>
       </div>
     </div>
-    <figure class="banner">
-      <img src="assets/banner_hyperreal.jpg" width="1584" height="396" alt="HYPER REAL booth — Tokyo Game Show 2026" data-i18n-alt="banner_cap" loading="lazy">
-      <figcaption data-i18n="banner_cap">HYPER REAL 부스 — Tokyo Game Show 2026</figcaption>
-    </figure>
   </section>
 
   <!-- ══ ABOUT ═════════════════════════════ -->
@@ -427,37 +271,24 @@ body.lb-open{overflow:hidden}
     </article>
 
     <article class="work">
-      <div class="work-kicker" data-i18n="w2_kicker"></div>
-      <h3 class="work-title" data-i18n="w2_title"></h3>
-      <p class="work-role" data-i18n="w2_role"></p>
-      <p class="work-body" data-i18n="w2_body" style="display:block"></p>
-      <div class="work-media cols-2">
-        <figure class="framed"><img src="assets/w_domi_kv.jpg" width="1600" height="517" alt="" data-i18n-alt="w2_cap_kv" loading="lazy"><figcaption data-i18n="w2_cap_kv"></figcaption></figure>
-        <figure class="framed"><img src="assets/w_domi_ss.jpg" width="1200" height="675" alt="" data-i18n-alt="w2_cap_ss" loading="lazy"><figcaption data-i18n="w2_cap_ss"></figcaption></figure>
-      </div>
-      <a class="work-link" href="https://store.steampowered.com/app/5661980/DomiDomiDomino/" target="_blank" rel="noopener" data-i18n="link_steam">Steam 페이지</a>
-    </article>
-
-    <div class="work-grid">
-      <article class="work">
-        <div class="work-kicker" data-i18n="w3_kicker"></div>
-        <h3 class="work-title" data-i18n="w3_title"></h3>
-        <p class="work-role" data-i18n="w3_role"></p>
-        <p class="work-body" data-i18n="w3_body" style="display:block"></p>
-        <a class="work-link" href="https://youtu.be/amKzDskVqdY" target="_blank" rel="noopener" data-i18n="link_watch">영상 보기</a>
-      </article>
-      <article class="work">
-        <div class="work-kicker" data-i18n="w4_kicker"></div>
-        <h3 class="work-title" data-i18n="w4_title"></h3>
-        <p class="work-role" data-i18n="w4_role"></p>
-        <p class="work-body" data-i18n="w4_body" style="display:block"></p>
-        <div class="work-media" style="margin-top:16px">
-          <figure class="framed"><img src="assets/w_onebuttonhero.jpg" width="900" height="506" alt="" data-i18n-alt="w4_cap" loading="lazy"><figcaption data-i18n="w4_cap"></figcaption></figure>
-        </div>
-      </article>
+    <div class="work-kicker" data-i18n="w4_kicker"></div>
+    <h3 class="work-title" data-i18n="w4_title"></h3>
+    <p class="work-role" data-i18n="w4_role"></p>
+    <p class="work-body" data-i18n="w4_body" style="display:block"></p>
+    <div class="work-media" style="margin-top:16px">
+      <figure class="framed"><img src="assets/w_onebuttonhero.jpg" width="900" height="506" alt="" data-i18n-alt="w4_cap" loading="lazy"><figcaption data-i18n="w4_cap"></figcaption></figure>
     </div>
+  </article>
 
-    <article class="work" style="margin-top:16px">
+    <article class="work">
+    <div class="work-kicker" data-i18n="w3_kicker"></div>
+    <h3 class="work-title" data-i18n="w3_title"></h3>
+    <p class="work-role" data-i18n="w3_role"></p>
+    <p class="work-body" data-i18n="w3_body" style="display:block"></p>
+    <a class="work-link" href="https://youtu.be/amKzDskVqdY" target="_blank" rel="noopener" data-i18n="link_watch">영상 보기</a>
+  </article>
+
+<article class="work">
       <div class="work-kicker" data-i18n="w5_kicker"></div>
       <h3 class="work-title" data-i18n="w5_title"></h3>
       <div class="work-sub">No-Love Zone</div>
@@ -473,20 +304,20 @@ body.lb-open{overflow:hidden}
     </div>
     <ul class="timeline">
       <li>
-        <div><div class="e-date">2025.12.05–07</div><div class="e-place" data-i18n="e1_place">서울 · DDP 아트홀</div></div>
-        <div><h3 class="e-title">Beaver Rocks 2025</h3><div class="e-role" data-i18n="e1_role"></div><p class="e-desc" data-i18n="e1_desc"></p></div>
-      </li>
-      <li>
-        <div><div class="e-date">2026.05.23–24</div><div class="e-place" data-i18n="e2_place">교토 · 미야코멧세</div></div>
-        <div><h3 class="e-title">BitSummit PUNCH 2026</h3><div class="e-role" data-i18n="e2_role"></div><p class="e-desc" data-i18n="e2_desc"></p></div>
+        <div><div class="e-date">2026.09.19</div><div class="e-place" data-i18n="e4_place">치바 · 마쿠하리멧세</div></div>
+        <div><h3 class="e-title">Tokyo Game Show 2026</h3><div class="e-role" data-i18n="e4_role"></div><p class="e-desc" data-i18n="e4_desc"></p></div>
       </li>
       <li>
         <div><div class="e-date">2026.08.14–16</div><div class="e-place" data-i18n="e3_place">부산 · BEXCO</div></div>
         <div><h3 class="e-title">BIC 2026 — NAME OF THE WILL</h3><div class="e-role" data-i18n="e3_role"></div><p class="e-desc" data-i18n="e3_desc"></p></div>
       </li>
       <li>
-        <div><div class="e-date">2026.09.19</div><div class="e-place" data-i18n="e4_place">치바 · 마쿠하리멧세</div></div>
-        <div><h3 class="e-title">Tokyo Game Show 2026</h3><div class="e-role" data-i18n="e4_role"></div><p class="e-desc" data-i18n="e4_desc"></p></div>
+        <div><div class="e-date">2026.05.23–24</div><div class="e-place" data-i18n="e2_place">교토 · 미야코멧세</div></div>
+        <div><h3 class="e-title">BitSummit PUNCH 2026</h3><div class="e-role" data-i18n="e2_role"></div><p class="e-desc" data-i18n="e2_desc"></p></div>
+      </li>
+      <li>
+        <div><div class="e-date">2025.12.05–07</div><div class="e-place" data-i18n="e1_place">서울 · DDP 아트홀</div></div>
+        <div><h3 class="e-title">Beaver Rocks 2025</h3><div class="e-role" data-i18n="e1_role"></div><p class="e-desc" data-i18n="e1_desc"></p></div>
       </li>
       <li>
         <div><div class="e-date">2025.08</div><div class="e-place" data-i18n="e5_place">도쿄 · Tokyo Big Sight</div></div>
@@ -511,6 +342,17 @@ body.lb-open{overflow:hidden}
     </div>
 
     <div class="gal-group">
+      <h3><span>Tokyo Game Show 2026</span><small data-i18n="g_tgs">치바 · 마쿠하리멧세 · 2026.09.19</small></h3>
+      <div class="shots">
+        <button class="shot" type="button" data-full="assets/g_tgs_booth.jpg" data-cap="cap_tgs_booth"><span class="ph"><img src="assets/thumbs/g_tgs_booth.jpg" alt="" loading="lazy"></span><span class="cap" data-i18n="cap_tgs_booth"></span></button>
+        <button class="shot" type="button" data-full="assets/g_tgs_demo.jpg" data-cap="cap_tgs_demo"><span class="ph"><img src="assets/thumbs/g_tgs_demo.jpg" alt="" loading="lazy"></span><span class="cap" data-i18n="cap_tgs_demo"></span></button>
+        <button class="shot" type="button" data-full="assets/g_tgs_posters.jpg" data-cap="cap_tgs_posters"><span class="ph"><img src="assets/thumbs/g_tgs_posters.jpg" alt="" loading="lazy"></span><span class="cap" data-i18n="cap_tgs_posters"></span></button>
+        <button class="shot" type="button" data-full="assets/g_tgs_nameofwill.jpg" data-cap="cap_tgs_nameofwill"><span class="ph"><img src="assets/thumbs/g_tgs_nameofwill.jpg" alt="" loading="lazy"></span><span class="cap" data-i18n="cap_tgs_nameofwill"></span></button>
+        <button class="shot" type="button" data-full="assets/g_tgs_mask.jpg" data-cap="cap_tgs_mask"><span class="ph"><img src="assets/thumbs/g_tgs_mask.jpg" alt="" loading="lazy"></span><span class="cap" data-i18n="cap_tgs_mask"></span></button>
+        <button class="shot" type="button" data-full="assets/g_tgs_mask_full.jpg" data-cap="cap_tgs_mask_full"><span class="ph"><img src="assets/thumbs/g_tgs_mask_full.jpg" alt="" loading="lazy"></span><span class="cap" data-i18n="cap_tgs_mask_full"></span></button>
+      </div>
+    </div>
+    <div class="gal-group">
       <h3><span>BIC 2026</span><small data-i18n="g_bic">부산 · BEXCO · 2026.08.14–16</small></h3>
       <div class="shots">
         <button class="shot" type="button" data-full="assets/g_bic_exterior.jpg" data-cap="cap_bic_exterior"><span class="ph"><img src="assets/thumbs/g_bic_exterior.jpg" alt="" loading="lazy"></span><span class="cap" data-i18n="cap_bic_exterior"></span></button>
@@ -522,19 +364,6 @@ body.lb-open{overflow:hidden}
         <button class="shot" type="button" data-full="assets/g_bic_staff.jpg" data-cap="cap_bic_staff"><span class="ph"><img src="assets/thumbs/g_bic_staff.jpg" alt="" loading="lazy"></span><span class="cap" data-i18n="cap_bic_staff"></span></button>
       </div>
     </div>
-
-    <div class="gal-group">
-      <h3><span>Tokyo Game Show 2026</span><small data-i18n="g_tgs">치바 · 마쿠하리멧세 · 2026.09.19</small></h3>
-      <div class="shots">
-        <button class="shot" type="button" data-full="assets/g_tgs_booth.jpg" data-cap="cap_tgs_booth"><span class="ph"><img src="assets/thumbs/g_tgs_booth.jpg" alt="" loading="lazy"></span><span class="cap" data-i18n="cap_tgs_booth"></span></button>
-        <button class="shot" type="button" data-full="assets/g_tgs_demo.jpg" data-cap="cap_tgs_demo"><span class="ph"><img src="assets/thumbs/g_tgs_demo.jpg" alt="" loading="lazy"></span><span class="cap" data-i18n="cap_tgs_demo"></span></button>
-        <button class="shot" type="button" data-full="assets/g_tgs_posters.jpg" data-cap="cap_tgs_posters"><span class="ph"><img src="assets/thumbs/g_tgs_posters.jpg" alt="" loading="lazy"></span><span class="cap" data-i18n="cap_tgs_posters"></span></button>
-        <button class="shot" type="button" data-full="assets/g_tgs_nameofwill.jpg" data-cap="cap_tgs_nameofwill"><span class="ph"><img src="assets/thumbs/g_tgs_nameofwill.jpg" alt="" loading="lazy"></span><span class="cap" data-i18n="cap_tgs_nameofwill"></span></button>
-        <button class="shot" type="button" data-full="assets/g_tgs_mask.jpg" data-cap="cap_tgs_mask"><span class="ph"><img src="assets/thumbs/g_tgs_mask.jpg" alt="" loading="lazy"></span><span class="cap" data-i18n="cap_tgs_mask"></span></button>
-        <button class="shot" type="button" data-full="assets/g_tgs_mask_full.jpg" data-cap="cap_tgs_mask_full"><span class="ph"><img src="assets/thumbs/g_tgs_mask_full.jpg" alt="" loading="lazy"></span><span class="cap" data-i18n="cap_tgs_mask_full"></span></button>
-      </div>
-    </div>
-
     <div class="gal-group">
       <h3><span>BitSummit PUNCH 2026</span><small data-i18n="g_bsp">교토 · 미야코멧세 · 2026.05.23–24</small></h3>
       <div class="shots">
@@ -543,7 +372,6 @@ body.lb-open{overflow:hidden}
         <button class="shot" type="button" data-full="assets/g_bsp_pass.jpg" data-cap="cap_bsp_pass"><span class="ph"><img src="assets/thumbs/g_bsp_pass.jpg" alt="" loading="lazy"></span><span class="cap" data-i18n="cap_bsp_pass"></span></button>
       </div>
     </div>
-
     <div class="gal-group">
       <h3><span>Beaver Rocks 2025</span><small data-i18n="g_br">서울 · DDP 아트홀 · 2025.12.05–07</small></h3>
       <div class="shots">
@@ -554,7 +382,6 @@ body.lb-open{overflow:hidden}
         <button class="shot" type="button" data-full="assets/g_br_pass.jpg" data-cap="cap_br_pass"><span class="ph"><img src="assets/thumbs/g_br_pass.jpg" alt="" loading="lazy"></span><span class="cap" data-i18n="cap_br_pass"></span></button>
       </div>
     </div>
-
     <div class="gal-group">
       <h3><span data-i18n="g_works">작품과 패스</span><small data-i18n="g_works_sub">크레딧 · 로고 · 패스</small></h3>
       <div class="shots">
@@ -563,6 +390,13 @@ body.lb-open{overflow:hidden}
         <button class="shot" type="button" data-full="assets/w_heartache_credits.jpg" data-cap="cap_w_credits"><span class="ph"><img src="assets/thumbs/w_heartache_credits.jpg" alt="" loading="lazy"></span><span class="cap" data-i18n="cap_w_credits"></span></button>
         <button class="shot" type="button" data-full="assets/w_heartache_logo_kr.jpg" data-cap="cap_w_logo_kr"><span class="ph"><img src="assets/thumbs/w_heartache_logo_kr.jpg" alt="" loading="lazy"></span><span class="cap" data-i18n="cap_w_logo_kr"></span></button>
         <button class="shot" type="button" data-full="assets/w_heartache_logo_jp.jpg" data-cap="cap_w_logo_jp"><span class="ph"><img src="assets/thumbs/w_heartache_logo_jp.jpg" alt="" loading="lazy"></span><span class="cap" data-i18n="cap_w_logo_jp"></span></button>
+      </div>
+    </div>
+
+    <div class="gal-group">
+      <h3><span data-i18n="g_art">그림</span><small data-i18n="g_art_sub">고양이 유화</small></h3>
+      <div class="shots">
+        <button class="shot" type="button" data-full="assets/profile_cat.jpg" data-cap="cap_cat"><span class="ph"><img src="assets/thumbs/profile_cat.jpg" alt="" loading="lazy"></span><span class="cap" data-i18n="cap_cat"></span></button>
       </div>
     </div>
   </section>
@@ -664,16 +498,16 @@ body.lb-open{overflow:hidden}
 
       hero_name: '홍준표',
       hero_name_sub: '洪 準杓 · Junpyo Hong',
-      hero_placard_name: '홍준표 — 고양이 유화',
-      hero_placard: '프로필 이미지 · 유화',
-      hero_roles: '게임 로컬라이즈 · 인디 PR · 현장 통역 · 도쿄',
+      hero_photo_alt: '홍준표 — BIC 2026 HYPER REAL 부스',
+      hero_photo_cap: 'BIC 2026 — HYPER REAL 부스',
+      g_art: '그림', g_art_sub: '고양이 유화',
+      cap_cat: '고양이 유화',
+                  hero_roles: '게임 로컬라이즈 · 인디 PR · 현장 통역 · 도쿄',
       hero_lead: '한국어·일본어·영어 세 언어로, 게임이 국경을 넘도록. 번역과 현장 운영의 실무로 인디 게임의 해외 전개를 돕습니다.',
       stat1_l: '사용 언어 (KR·JP·EN)',
       stat2_l: '인디 게임 행사 현장 (2025–2026)',
       stat3_l: '번역·검수한 스크립트 행',
       stat4_l: '담당 스크립트 파일',
-      banner_cap: 'HYPER REAL 부스 — Tokyo Game Show 2026',
-
       about_title: '소개와 일하는 방식',
       about_p1: '도쿄에 거주하며 게임 로컬라이즈와 인디 게임 해외 전개를 하고 있습니다. 한국어 원문을 일본어와 영어로 옮기고, 검수·용어집·수정 보고서까지 한 흐름으로 다뤄 왔습니다. 현장에서는 부스 운영과 통역을 맡아 한국어·일본어·영어 세 언어를 오가며 개발자와 방문객 사이를 이었습니다.',
       about_p2: '인디 게임과 게이머 문화, 밈과 해외 커뮤니티 반응을 꾸준히 읽고 분석합니다. 단순히 문장을 옮기는 대신, 그 표현이 어느 커뮤니티에서 어떻게 읽힐지까지 생각하며 문안을 고릅니다.',
@@ -709,13 +543,6 @@ body.lb-open{overflow:hidden}
       w1_b6: '엔딩 크레딧의 ‘Localization Support’에 일본어 번역·영어 번역으로 이름이 올랐습니다.',
       w1_m1l: '스크립트 파일', w1_m2l: '스크립트 행', w1_m3l: '용어집 항목 (4개 언어)', w1_m4l: '줄바꿈 깨짐 수정', w1_m5l: '직접 찾은 수정 보고',
       w1_cap_kr: '한국어판 로고', w1_cap_jp: '일본어판 로고 (제작 담당)', w1_cap_credit: '엔딩 크레딧 — Localization Support',
-
-      w2_kicker: '2026.12– · 진행 중 · Steam',
-      w2_title: '『DomiDomiDomino』 한국어권 PR·아웃리치',
-      w2_role: '한국어권 미디어·스트리머 리서치, 아웃리치 준비, 프레스킷 정리',
-      w2_body: 'GenGorouGames(佐々木貴哉)의 1~4인 협동 도미노 액션 『DomiDomiDomino』(2027년 1월 28일 출시 예정, 한국어 지원)의 한국어권 소개·홍보를 돕고 있습니다. 한국 매체와 스트리머 후보를 조사하고, 개발자 승인 절차에 맞춰 접촉 문안과 보도자료 초안을 준비하며, Drive 프레스킷 문서를 정리했습니다.',
-      w2_cap_kv: '키 비주얼 (GenGorouGames 제공)', w2_cap_ss: '게임 스크린샷 (GenGorouGames 제공)',
-      link_steam: 'Steam 페이지',
 
       w3_kicker: '2025.07 · 개인 제작 · Unity',
       w3_title: '『Lance of Longinus』',
@@ -825,16 +652,16 @@ body.lb-open{overflow:hidden}
 
       hero_name: '洪 準杓',
       hero_name_sub: 'ホン・ジュンピョ · Junpyo Hong',
-      hero_placard_name: '洪 準杓 — 猫の油彩画',
-      hero_placard: 'プロフィール画像・油彩画',
-      hero_roles: 'ゲームローカライズ · インディーPR · 現場通訳 · 東京',
+      hero_photo_alt: '洪 準杓 — BIC 2026 HYPER REALブース',
+      hero_photo_cap: 'BIC 2026 — HYPER REALブース',
+      g_art: '絵', g_art_sub: '猫の油彩画',
+      cap_cat: '猫の油彩画',
+                  hero_roles: 'ゲームローカライズ · インディーPR · 現場通訳 · 東京',
       hero_lead: '韓国語・日本語・英語の3言語で、ゲームを国境の外へ。翻訳と現場運営の実務で、インディーゲームの海外展開を支えます。',
       stat1_l: '使用言語（KR・JP・EN）',
       stat2_l: 'インディーゲームイベント現場（2025–2026）',
       stat3_l: '翻訳・確認したスクリプト行数',
       stat4_l: '担当スクリプトファイル',
-      banner_cap: 'HYPER REAL ブース — 東京ゲームショウ2026',
-
       about_title: '紹介と仕事の進め方',
       about_p1: '東京在住。ゲームのローカライズと、インディーゲームの海外展開に携わっています。韓国語の原文を日本語・英語へ訳し、LQA・用語集・修正報告まで一連の流れで担当してきました。現場ではブース運営と通訳を担い、韓国語・日本語・英語を行き来しながら開発者と来場者をつないできました。',
       about_p2: 'インディーゲームとゲーマー文化、ミームや海外コミュニティの反応を日頃から読み、分析しています。単に文面を訳すのではなく、その表現がどのコミュニティでどう受け取られるかまで考えて言葉を選びます。',
@@ -870,13 +697,6 @@ body.lb-open{overflow:hidden}
       w1_b6: 'エンディングクレジットの「Localization Support」に、日本語翻訳・英語翻訳として名前が掲載されています。',
       w1_m1l: 'スクリプトファイル', w1_m2l: 'スクリプト行', w1_m3l: '用語集項目（4言語）', w1_m4l: '改行崩れの修正', w1_m5l: '自分で見つけた修正報告',
       w1_cap_kr: '韓国語版ロゴ', w1_cap_jp: '日本語版ロゴ（制作担当）', w1_cap_credit: 'エンディングクレジット — Localization Support',
-
-      w2_kicker: '2026.12– · 進行中 · Steam',
-      w2_title: '『DomiDomiDomino』韓国語圏PR・アウトリーチ',
-      w2_role: '韓国語圏メディア・配信者のリサーチ、アウトリーチ準備、プレスキットの整理',
-      w2_body: 'GenGorouGames（佐々木貴哉）の1〜4人協力ドミノアクション『DomiDomiDomino』（2027年1月28日発売予定、韓国語対応）の韓国語圏での紹介・PRを手伝っています。韓国のメディアや配信者候補を調査し、開発者の承認手順に沿って連絡文面とプレスリリース草案を準備し、Driveのプレスキットを整理しました。',
-      w2_cap_kv: 'キービジュアル（GenGorouGames提供）', w2_cap_ss: 'ゲームスクリーンショット（GenGorouGames提供）',
-      link_steam: 'Steamページ',
 
       w3_kicker: '2025.07 · 個人制作 · Unity',
       w3_title: '『Lance of Longinus』',
@@ -986,16 +806,16 @@ body.lb-open{overflow:hidden}
 
       hero_name: 'Junpyo Hong',
       hero_name_sub: '洪 準杓 · ホン・ジュンピョ',
-      hero_placard_name: 'Junpyo Hong — oil painting of a cat',
-      hero_placard: 'Profile image · oil on canvas',
-      hero_roles: 'Game Localization · Indie PR · Field Interpretation · Tokyo',
+      hero_photo_alt: 'Junpyo Hong at the HYPER REAL booth, BIC 2026',
+      hero_photo_cap: 'BIC 2026 — HYPER REAL booth',
+      g_art: 'Drawings', g_art_sub: 'oil painting of a cat',
+      cap_cat: 'Oil painting of a cat',
+                  hero_roles: 'Game Localization · Indie PR · Field Interpretation · Tokyo',
       hero_lead: 'Korean, Japanese and English — moving games across borders. I support indie games going global through localization work and hands-on event operations.',
       stat1_l: 'Working languages (KR·JP·EN)',
       stat2_l: 'Indie game events on the ground (2025–2026)',
       stat3_l: 'Script lines translated and checked',
       stat4_l: 'Script files handled',
-      banner_cap: 'HYPER REAL booth — Tokyo Game Show 2026',
-
       about_title: 'About & Working Style',
       about_p1: 'Based in Tokyo, I work on game localization and overseas promotion for indie games. I have handled Korean source text into Japanese and English end to end — translation, LQA, glossaries and correction reports. On the show floor I run booths and interpret, moving between Korean, Japanese and English to connect developers with visitors.',
       about_p2: 'I keep up with indie games, gamer culture, memes and how overseas communities react. Rather than translating sentences in isolation, I choose wording with an eye to how each community will read it.',
@@ -1031,13 +851,6 @@ body.lb-open{overflow:hidden}
       w1_b6: 'Credited under “Localization Support” as Japanese and English translator.',
       w1_m1l: 'script files', w1_m2l: 'script lines', w1_m3l: 'glossary terms (4 languages)', w1_m4l: 'broken line breaks fixed', w1_m5l: 'corrections found by me',
       w1_cap_kr: 'Korean logo', w1_cap_jp: 'Japanese logo (made by me)', w1_cap_credit: 'Ending credits — Localization Support',
-
-      w2_kicker: 'Dec 2026– · Ongoing · Steam',
-      w2_title: 'DomiDomiDomino — Korean-market PR & outreach',
-      w2_role: 'Korean media and streamer research, outreach preparation, press kit organisation',
-      w2_body: 'I help with Korean-language coverage and PR for GenGorouGames (Takaya Sasaki)’s 1–4 player co-op domino action game DomiDomiDomino (out 28 Jan 2027, Korean supported): researching Korean media and streamers, preparing outreach copy and press release drafts under the developer’s approval process, and organising the Drive press kit.',
-      w2_cap_kv: 'Key visual (courtesy of GenGorouGames)', w2_cap_ss: 'Game screenshot (courtesy of GenGorouGames)',
-      link_steam: 'Steam page',
 
       w3_kicker: 'Jul 2025 · Solo project · Unity',
       w3_title: 'Lance of Longinus',
