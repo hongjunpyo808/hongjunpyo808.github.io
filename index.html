@@ -104,6 +104,8 @@ h3.sub{font-size:1rem;margin:30px 0 8px}
 .framed img{width:100%;height:auto;display:block;background:var(--bg-2)}
 .framed figcaption{padding:4px 0 0;font-size:.76rem;color:var(--ink-3);line-height:1.4}
 .work-media{display:grid;gap:12px;margin-top:16px;grid-template-columns:1fr}
+.logo-pair{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:12px;margin-top:16px;align-items:start}
+.logo-credits{grid-template-columns:minmax(0,260px)}
 @media(min-width:640px){.work-media.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:640px){.work-media.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .work-link{display:inline-block;margin-top:12px;font-size:.9rem;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
@@ -237,9 +239,11 @@ body.lb-open{overflow:hidden}
       <ul class="work-body">
         <li data-i18n="w1_b6"></li>
       </ul>
-      <div class="work-media cols-3">
+      <div class="logo-pair">
         <figure class="framed"><img src="assets/w_heartache_logo_kr.jpg" width="584" height="399" alt="" data-i18n-alt="w1_cap_kr" loading="lazy"><figcaption data-i18n="w1_cap_kr"></figcaption></figure>
         <figure class="framed"><img src="assets/w_heartache_logo_jp.jpg" width="713" height="399" alt="" data-i18n-alt="w1_cap_jp" loading="lazy"><figcaption data-i18n="w1_cap_jp"></figcaption></figure>
+      </div>
+      <div class="work-media logo-credits">
         <figure class="framed"><img src="assets/w_heartache_credits.jpg" width="475" height="360" alt="" data-i18n-alt="w1_cap_credit" loading="lazy"><figcaption data-i18n="w1_cap_credit"></figcaption></figure>
       </div>
     </article>
