@@ -56,6 +56,8 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 .hero-photo figcaption{margin-top:6px;font-size:.76rem;color:var(--ink-3);line-height:1.5}
 .hero-text{min-width:0}
 .hero-name{font-size:clamp(1.9rem,7vw,2.4rem);line-height:1.15}
+.hero-name ruby{ruby-position:over}
+.hero-name rt{font-size:.34em;font-weight:500;letter-spacing:.08em;color:var(--ink-3);line-height:1.2}
 .hero-name-sub{margin-top:6px;font-size:.95rem;color:var(--ink-3)}
 .hero-roles{margin-top:14px;font-size:.9rem;color:var(--ink-2)}
 .stats{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
@@ -541,6 +543,7 @@ body.lb-open{overflow:hidden}
       aria_kr: '韓国語', aria_jp: '日本語', aria_en: '英語',
       nav_about: '紹介', nav_works: '実績', nav_events: '現場', nav_photos: '写真', nav_skills: 'スキル', nav_contact: '連絡',
       hero_name: '洪 準杓',
+      hero_name_html: '<ruby>洪<rt>ホン</rt></ruby> <ruby>準杓<rt>ジュンピョ</rt></ruby>',
       hero_name_sub: '',
       hero_photo_alt: '洪 準杓 — TGS 2026 HYPER REALブース',
       hero_photo_cap: 'TGS 2026 — HYPER REALブース', g_art_sub: '猫の油彩画',
@@ -752,8 +755,13 @@ body.lb-open{overflow:hidden}
     var nodes = document.querySelectorAll('[data-i18n]');
     for (var i = 0; i < nodes.length; i++) {
       var el = nodes[i];
-      var v = I18N[lang][el.getAttribute('data-i18n')];
-      if (v != null) el.textContent = v;
+      var key = el.getAttribute('data-i18n');
+      var v = I18N[lang][key];
+      if (key === 'hero_name' && I18N[lang].hero_name_html) {
+        el.innerHTML = I18N[lang].hero_name_html;
+      } else if (v != null) {
+        el.textContent = v;
+      }
     }
     var altNodes = document.querySelectorAll('[data-i18n-alt]');
     for (var j = 0; j < altNodes.length; j++) {
