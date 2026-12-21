@@ -111,6 +111,8 @@ h3.sub{font-size:1rem;margin:30px 0 8px}
 @media(min-width:640px){.work-media.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:640px){.work-media.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .work-link{display:inline-block;margin-top:12px;font-size:.9rem;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.work-links{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
+.work-links .work-link{margin-top:0}
 
 .timeline{margin-top:4px}
 .timeline li{display:grid;gap:2px 24px;padding:16px 0;border-top:1px solid var(--line)}
@@ -245,6 +247,11 @@ body.lb-open{overflow:hidden}
       <div class="work-media logo-credits">
         <figure class="framed"><img src="assets/w_heartache_credits.jpg" width="475" height="360" alt="" data-i18n-alt="w1_cap_credit" loading="lazy"><figcaption data-i18n="w1_cap_credit"></figcaption></figure>
       </div>
+      <div class="work-links">
+        <a class="work-link" href="https://store.steampowered.com/app/3996610/Heartache_You/" target="_blank" rel="noopener" data-i18n="link_steam">Steam ↗</a>
+        <a class="work-link" href="https://x.com/digitalcakeshop" target="_blank" rel="noopener" data-i18n="link_x">X (@digitalcakeshop) ↗</a>
+        <a class="work-link" href="https://www.instagram.com/digital_cakeshop/" target="_blank" rel="noopener" data-i18n="link_ig">Instagram ↗</a>
+      </div>
     </article>
 
     <article class="work">
@@ -274,6 +281,10 @@ body.lb-open{overflow:hidden}
       <h2 data-i18n="events_title">행사와 현장 경험</h2>
     </div>
     <ul class="timeline">
+      <li>
+        <div><div class="e-date" data-i18n="e4_meta">치바 · 마쿠하리멧세 · 2026.09</div></div>
+        <div><h3 class="e-title" data-i18n="e4_title">Tokyo Game Show 2026</h3><p class="e-desc" data-i18n="e4_desc"></p></div>
+      </li>
       <li>
         <div><div class="e-date">2026.08.14–16</div><div class="e-place" data-i18n="e3_place">부산 · BEXCO</div></div>
         <div><h3 class="e-title">BIC 2026 — NAME OF THE WILL</h3><div class="e-role" data-i18n="e3_role"></div><p class="e-desc" data-i18n="e3_desc"></p></div>
@@ -457,6 +468,7 @@ body.lb-open{overflow:hidden}
       w3_role: '기획 · Unity 구현 · 디자인 (1인 제작)',
       w3_body: '자석으로 쇠를 끌어당겨 적에게 부딪혀 넘어뜨리는 탑뷰 액션. 1인 제작.',
       link_watch: '영상 보기',
+      link_steam: 'Steam ↗', link_x: 'X (@digitalcakeshop) ↗', link_ig: 'Instagram ↗',
       w4_kicker: '2025.10 · 팀 제작 · 전시',
       w4_title: '『One Button Hero』',
       w4_role: '게임 디자인(전체), 부스용 프로모션 영상',
@@ -471,7 +483,10 @@ body.lb-open{overflow:hidden}
       e2_desc: '교토 미야코멧세에서 열린 인디 게임 행사. 『SAEKO』 등 3개 타이틀 부스 운영을 맡아 시연 안내와 통역, 미디어 대응을 했습니다.',
       e3_place: '부산 · BEXCO',
       e3_role: 'HYPER REAL 부스 운영, 한국어 소개문 검수',
-      e3_desc: '『NAME OF THE WILL』(Zeitgeist Studio) 부스 운영. 데모에서 발견한 버그를 재현 절차와 함께 개발팀에 전달하고, 한국어 소개문을 검수했으며, 현장에서 받은 한국 퍼블리셔의 면담 요청을 회사에 이어 주었습니다. BIC에서 연결한 한국 퍼블리셔와의 미팅을 TGS 현장에서 진행했습니다.',
+      e3_desc: '『NAME OF THE WILL』(Zeitgeist Studio) 부스 운영. 데모에서 발견한 버그를 재현 절차와 함께 개발팀에 전달하고, 한국어 소개문을 검수했으며, 현장에서 받은 한국 퍼블리셔의 면담 요청을 회사에 이어 주었습니다.',
+      e4_title: 'Tokyo Game Show 2026',
+      e4_meta: '치바 · 마쿠하리멧세 · 2026.09',
+      e4_desc: 'HYPER REAL 부스 운영과 현장 통역을 담당했고, BIC에서 연결한 한국 퍼블리셔와의 미팅을 현장에서 진행했습니다.',
       e5_place: '도쿄 · Tokyo Big Sight',
       e5_role: '동6홀 안내 스태프',
       e5_desc: '코믹마켓은 일본 최대 규모의 동인지 즉매회로, 기업 부스와 서클이 모이는 자리입니다. 여름 C106에서 동6홀 안내 스태프를 맡았습니다.',
@@ -550,6 +565,7 @@ body.lb-open{overflow:hidden}
       w3_role: '企画・Unity実装・デザイン（個人制作）',
       w3_body: '磁石で鉄を引き寄せ、敵にぶつけて倒すトップビューのアクション。1人で制作。',
       link_watch: '映像を見る',
+      link_steam: 'Steam ↗', link_x: 'X (@digitalcakeshop) ↗', link_ig: 'Instagram ↗',
       w4_kicker: '2025.10 · チーム制作 · 展示',
       w4_title: '『One Button Hero』',
       w4_role: 'ゲームデザイン（全体）、ブース用プロモーション映像',
@@ -564,7 +580,10 @@ body.lb-open{overflow:hidden}
       e2_desc: '京都・みやこめっせで開かれたインディーゲームイベント。『SAEKO』ほか3タイトルのブース運営を担当し、試遊案内と通訳、メディア対応を行いました。',
       e3_place: '釜山 · BEXCO',
       e3_role: 'HYPER REALブース運営、韓国語紹介文のチェック',
-      e3_desc: '『NAME OF THE WILL』（Zeitgeist Studio）のブース運営。デモで見つけたバグを再現手順とともに開発チームへ伝え、韓国語の紹介文をチェック。会場で受けた韓国のパブリッシャーの面談希望を会社へつなぎました。BICでつないだ韓国のパブリッシャーとのミーティングをTGS会場で行いました。',
+      e3_desc: '『NAME OF THE WILL』（Zeitgeist Studio）のブース運営。デモで見つけたバグを再現手順とともに開発チームへ伝え、韓国語の紹介文をチェック。会場で受けた韓国のパブリッシャーの面談希望を会社へつなぎました。',
+      e4_title: 'Tokyo Game Show 2026',
+      e4_meta: '千葉・幕張メッセ · 2026.09',
+      e4_desc: 'HYPER REALのブース運営と現地通訳を担当し、BICでつないだ韓国パブリッシャーとの打ち合わせも現地で行いました。',
       e5_place: '東京 · Tokyo Big Sight',
       e5_role: '東6ホール案内スタッフ',
       e5_desc: 'コミックマーケットは日本最大の同人誌即売会で、企業ブースやサークルが集まる場です。夏のC106で東6ホールの案内スタッフを担当しました。',
@@ -643,6 +662,7 @@ body.lb-open{overflow:hidden}
       w3_role: 'Planning, Unity implementation, design (solo)',
       w3_body: 'A top-down action game where you pull metal with a magnet and knock enemies down. Solo project.',
       link_watch: 'Watch the video',
+      link_steam: 'Steam ↗', link_x: 'X (@digitalcakeshop) ↗', link_ig: 'Instagram ↗',
       w4_kicker: 'Oct 2025 · Team project · exhibited',
       w4_title: 'One Button Hero',
       w4_role: 'Game design (overall), booth promo video',
@@ -657,7 +677,10 @@ body.lb-open{overflow:hidden}
       e2_desc: 'Indie game event at Miyako Messe, Kyoto. I ran the booth for three titles including SAEKO, guiding demos, interpreting, and handling media.',
       e3_place: 'Busan · BEXCO',
       e3_role: 'HYPER REAL booth operation, Korean copy review',
-      e3_desc: 'Ran the NAME OF THE WILL (Zeitgeist Studio) booth. Passed bugs found in the demo to the developers with reproduction steps, reviewed the Korean intro text, and carried a Korean publisher’s meeting request from the floor to the company. The meeting with that publisher, first connected at BIC, was held at TGS.',
+      e3_desc: 'Ran the NAME OF THE WILL (Zeitgeist Studio) booth. Passed bugs found in the demo to the developers with reproduction steps, reviewed the Korean intro text, and carried a Korean publisher’s meeting request from the floor to the company.',
+      e4_title: 'Tokyo Game Show 2026',
+      e4_meta: 'Chiba · Makuhari Messe · Sep 2026',
+      e4_desc: 'Managed the HYPER REAL booth and on-site interpretation, and held meetings on-site with Korean publishers connected through BIC.',
       e5_place: 'Tokyo · Tokyo Big Sight',
       e5_role: 'East Hall 6 guidance staff',
       e5_desc: 'Comic Market is Japan’s largest doujinshi fair, where companies and circles gather. I worked as a hall guide for East Hall 6 at summer Comiket C106.',
